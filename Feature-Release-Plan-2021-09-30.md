@@ -1,6 +1,6 @@
 # Features
 ## 1. Intelligent GPU allocation
-* **Team: Yaohui (owner), David**
+* **Team: Yaohui(owner), David**
 * **Goal:** design and implement a GPU allocator, considering the cluster-wise GPU status and historical execution results
 * **Functions**
   * Determine gpu counts, type, location(nodes), etc., for each given job
@@ -16,7 +16,7 @@
   * do we extend Kubernetes scheduler? or just modify pod yaml (be simple)
 
 ## 2. Workload-oriented profiling
-* **Team: Zhaobo (owner), (Ziyu?)**
+* **Team: Zhaobo(owner), (Ziyu?)**
 * **Goal:** collect data reflects the execution efficiency of workloads/pods on different resource configuration
 * **Functions**
   * pod monitoring, pod <-> process mapping (cgroup?), pod annotation
@@ -28,7 +28,7 @@
   * **Investigation & Design (30%)--> Development & Test**
 
 ## 3. GPU sharing and isolation
-* **Team: Hao Xu (owner), Kaijun**
+* **Team: Hao(owner), Kaijun**
 * **Goal:** figure out how to limit memory and threads(computing resources) for container process, CUDA API and MPS two solutions, 
 
 Stretchy goal complete GPU device plugin for kubernetes 
