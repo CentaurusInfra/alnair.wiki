@@ -5,7 +5,7 @@
 * **Functions**
   * Determine gpu counts, type, location(nodes), etc., for each given job
   * Resource allocation, reclaim 
-  * Maximize utilization, minimize fragmentation
+  * Maximize utilization, minimize fragmentation, mitigate Workloads interference 
   * Cover multiple gpu, single gpu, fraction gpu, gpu+cpu allocation scenarios considering different objectives
   * Refer to historical execution records, using ML to find the better solutions 
   * Over-allocate/recycle/preempt/re-balance, hard/soft limit
@@ -31,5 +31,5 @@
   * two resources (memory and compute) limits setup
   * CUDA API wrapper to intercept memory allocation and deallocation functions
   * MPS solution, limitation settup
-  *
+  
 * **Status**
