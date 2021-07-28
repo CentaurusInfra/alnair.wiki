@@ -1,6 +1,6 @@
 A C-based API for monitoring and managing various states of the NVIDIA GPU devices. It provides a direct access to the queries and commands exposed via nvidia-smi. API reference is [here](https://docs.nvidia.com/deploy/nvml-api/index.html). Chapter 2.14 is about device query.
 
-Python wrapper is available, **pip3 install nvidia-ml-py3**, github location and Enumerates are at [this page.](https://github.com/nicolargo/nvidia-ml-py3/blob/master/pynvml.py) 
+Python wrapper is available, **pip3 install pynvml**, github location and Enumerates are at [this page.](https://github.com/nicolargo/nvidia-ml-py3/blob/master/pynvml.py) 
 
 ****Query-able states includes:****
 
