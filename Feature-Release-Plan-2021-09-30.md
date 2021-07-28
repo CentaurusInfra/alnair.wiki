@@ -29,9 +29,7 @@
 
 ## 3. GPU sharing and isolation
 * **Team: Hao(owner), Kaijun**
-* **Goal:** figure out how to limit memory and threads(computing resources) for container process, CUDA API and MPS two solutions, 
-
-Stretchy goal complete GPU device plugin for kubernetes 
+* **Goal:** figure out how to limit memory and threads(computing resources) for container process, CUDA API and MPS two solutions, stretchy goal a complete GPU device plugin for Kubernetes 
 
 * **Functions**
   * two resources (memory and compute) limits setup
