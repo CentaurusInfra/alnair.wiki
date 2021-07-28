@@ -4,14 +4,17 @@
 * **Goal:** design and implement a GPU allocator, considering the cluster-wise GPU status and historical execution results
 * **Functions**
   * Determine gpu counts, type, location(nodes), etc., for each given job
-  * Resource allocation, reclaim 
+  * Resource allocation, reclaim, dynamic scaling 
   * Maximize utilization, minimize fragmentation, mitigate Workloads interference 
   * Cover multiple gpu, single gpu, fraction gpu, gpu+cpu allocation scenarios considering different objectives
   * Refer to historical execution records, using ML to find the better solutions 
   * Over-allocate/recycle/preempt/re-balance, hard/soft limit
-  * Be compatible with Kubernetes
+  * Be compatible with Kubernetes (or existing elastic training framework)
 * **Status**
   * **Investigation & Design (30%)--> Development & Test**
+* **Questions**
+  * do we extend Kubernetes scheduler? or just modify pod yaml (be simple)
+
 ## 2. Workload-oriented profiling
 * **Team: Zhaobo (owner), (Ziyu?)**
 * **Goal:** collect data reflects the execution efficiency of workloads/pods on different resource configuration
@@ -26,10 +29,18 @@
 
 ## 3. GPU sharing and isolation
 * **Team: Hao Xu (owner), Kaijun**
-* **Goal:** figure out how to limit memory and threads(computing resources) for container process, CUDA API and MPS two solutions, strechy goal complete GPU device plugin for kubernetes 
+* **Goal:** figure out how to limit memory and threads(computing resources) for container process, CUDA API and MPS two solutions, 
+
+Stretchy goal complete GPU device plugin for kubernetes 
+
 * **Functions**
   * two resources (memory and compute) limits setup
   * CUDA API wrapper to intercept memory allocation and deallocation functions
-  * MPS solution, limitation settup
+  * MPS solution, limitation set up
   
 * **Status**
+  * **Investigation & Design (30%)--> Development & Test**
+* **Questions**
+  * LD_PRELOAD limitation
+  * pytorch and tensorflow(not clear use of cuda runtime lib) cuda call differences
+  * if we need to wrap all APIs
