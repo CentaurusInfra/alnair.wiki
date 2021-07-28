@@ -4,7 +4,7 @@
 * **Goal:** design and implement a GPU allocator, considering the cluster-wise GPU status and historical execution results
 * **Functions**
   * Determine gpu counts, type, location(nodes), etc., for each given job
-  * Resource allocation, reclaim, dynamic scaling (easy task) 
+  * Resource allocation, reclaim, dynamic scaling (to-do in current elastic training framework) 
   * Maximize utilization, minimize fragmentation, mitigate Workloads interference 
   * Cover multiple gpu, single gpu, fraction gpu, gpu+cpu allocation scenarios considering different objectives
   * Refer to historical execution records, using ML to find the better solutions 
