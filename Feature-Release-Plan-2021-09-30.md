@@ -1,4 +1,3 @@
-# Features
 ## 1. Intelligent GPU allocation
 * **Team: Yaohui(owner), David**
 * **Goal:** design and implement a GPU allocator, considering the cluster-wise GPU status and historical execution results
