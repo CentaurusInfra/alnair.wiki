@@ -5,8 +5,7 @@
 * **Functions**
   * Determine gpu counts, type, location(nodes), etc., for each given job
   * Resource allocation, reclaim, dynamic scaling (to-do in current elastic training framework) 
-  * Maximize utilization, minimize fragmentation, mitigate Workloads interference 
-  * Cover multiple gpu, single gpu, fraction gpu, gpu+cpu allocation scenarios considering different objectives
+  * Multi-objective: maximize utilization, minimize fragmentation, mitigate workload interference to cover various allocation scenarios (multiple gpu, single gpu, fraction gpu, gpu+cpu)
   * Refer to historical execution records, using ML to find the better solutions 
   * Over-allocate/recycle/preempt/re-balance, hard/soft limit
   * Be compatible with Kubernetes (or existing elastic training framework)
@@ -29,12 +28,13 @@
 
 ## 3. GPU sharing and isolation
 * **Team: Hao(owner), Kaijun**
-* **Goal:** figure out how to limit memory and threads(computing resources) for container process, CUDA API and MPS two solutions, stretchy goal a complete GPU device plugin for Kubernetes 
+* **Goal:** Limit memory and threads(computing resources) for container process using CUDA API intercept and MPS two solutions, stretchy goal: a complete Kubernetes device plugin that supports GPU sharing 
 
 * **Functions**
-  * two resources (memory and compute) limits setup
-  * CUDA API wrapper to intercept memory allocation and deallocation functions
-  * MPS solution, limitation set up
+  * CUDA API wrapper to intercept memory allocation/de-allocation and kernel launch functions
+  * Utilization monitoring, grant/reject resource requests from processes
+  * Compute resources isolation for AI inference workloads, fair share 
+  * MPS solution: configure limits, investigate and mitegate interference 
   
 * **Status**
   * **Investigation & Design (30%)--> Development & Test**
