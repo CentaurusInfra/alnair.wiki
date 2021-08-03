@@ -8,10 +8,13 @@
   * Refer to historical execution records, using ML to find the better solutions 
   * Over-allocate/recycle/preempt/re-balance, hard/soft limit
   * Be compatible with Kubernetes (or existing elastic training framework)
+  * Define metrics to evaluate allocation results
 * **Status**
   * **Investigation & Design (30%)--> Development & Test**
 * **Questions**
   * do we extend Kubernetes scheduler? or just modify pod yaml (be simple)
+  * Migration (3rd release)
+  * GPU resolution (1)
 
 ## 2. Workload-oriented profiling
 * **Team: Zhaobo(owner), (Ziyu?)**
