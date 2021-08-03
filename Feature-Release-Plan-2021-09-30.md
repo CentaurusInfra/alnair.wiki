@@ -27,7 +27,7 @@
 * **Status**
   * **Investigation & Design (30%)--> Development & Test**
 * **Questions**
-  * dry-run control before scheduling, allowable extra time
+  * dry-run control before scheduling, allowable extra time (offline, collect training data, or customer choice)
 
 ## 3. GPU sharing and isolation
 * **Team: Hao(owner), Kaijun**
