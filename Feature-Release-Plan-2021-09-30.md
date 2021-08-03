@@ -16,14 +16,15 @@
 ## 2. Workload-oriented profiling
 * **Team: Zhaobo(owner), (Ziyu?)**
 * **Goal:** collect data reflects the execution efficiency of workloads/pods on different resource configuration
-* **Functions**
-  * pod monitoring, pod <-> process mapping (cgroup?), pod annotation
-  * workload features: computation node count, weight scale, input data size, weight movement via pcie/nvlink/ethernet, compute flop count, memory access volume
-  * performance bottleneck: GPU computing, GDDR/HBM, PCI/Ethernet/NVlink, CPU(framework overheads)
-  * dry-run control (?)
-  * metrics store
+* **To-do**
+  * Identify metrics that represent workload characteristics (cpu/gpu/memory util, disk io, network bandwidth, input data size, weight size) 
+  * Collect metrics using existing library (e.g. cadvisor)
+  * Analyze (infer job type, complete time, current iteration, execution stage, performance bottleneck) 
+  * Store metrics in a structure way for allocator to learn 
 * **Status**
   * **Investigation & Design (30%)--> Development & Test**
+* **Questions**
+  * dry-run control before scheduling, allowable extra time
 
 ## 3. GPU sharing and isolation
 * **Team: Hao(owner), Kaijun**
