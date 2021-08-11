@@ -17,7 +17,7 @@
   * GPU resolution (1)
 
 ## 2. Workload-oriented profiling
-* **Team: Zhaobo(owner), (Ziyu)**
+* **Team: Zhaobo(owner), Ziyu**
 * **Goal:** 
   1. Collect workload resource utilization data, reflect resource availability of the cluster, for allocator to make decisions based on availability
   2. Collect workload behavior data, infer workload type, completion time, for allocator to make decision based similarity, feedback (previous execution efficiency)  
@@ -28,7 +28,7 @@
 * **Done**
   * Explore metrics collection library (cadvisor, nvml, metrics-server, nvprof, dcgm)
   * Identify metrics that represent workload characteristics (cpu/gpu/memory/memcpy util, disk io, network bandwidth) (cuda API call distribution, input data location/size, model type, weight size)
-* **Todo** 
+* **To-do** 
   * DLT job annotation tagging (multiple components), results storing (Prometheus)
   * Characterize jobs (infer job type, complete time, current iteration, execution stage, performance bottleneck, co-location, interference impact)
   * Dry-run control flow design and implementation
