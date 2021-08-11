@@ -19,8 +19,8 @@
 ## 2. Workload-oriented profiling
 * **Team: Zhaobo(owner), (Ziyu)**
 * **Goal:** 
-  1. collect workload resource utilization data, reflect resource availability of the cluster, for allocator to make decisions based on availability
-  2. collect workload behavior data, infer workload type, completion time, for allocator to make decision based similarity, feedback (previous execution efficiency)  
+  1. Collect workload resource utilization data, reflect resource availability of the cluster, for allocator to make decisions based on availability
+  2. Collect workload behavior data, infer workload type, completion time, for allocator to make decision based similarity, feedback (previous execution efficiency)  
 
 * **To-do**
   * Explore metrics collection library (cadvisor, nvml, metrics-server, nvprof, dcgm)
