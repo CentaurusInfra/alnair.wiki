@@ -23,7 +23,7 @@
   2. Collect workload behavior data, infer workload type, completion time, for allocator to make decision based similarity, feedback (previous execution efficiency)  
 * **Function**
   * report GPUs attributes and utilization on each node
-  * monitor DLT jobs behavior, report resource utilization and workload characteristics on each job, store job execution data
+  * monitor DLT jobs behavior, report resource utilization and workload characteristics on each job, store job execution data (start, complete time, no of GPUs used, etc.)
   * provide dry-run function to elastic horovod jobs and store structured execution results with various configurations
 * **Done**
   * Explore metrics collection library (cadvisor, nvml, metrics-server, nvprof, dcgm)
