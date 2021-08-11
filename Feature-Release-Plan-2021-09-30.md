@@ -17,17 +17,21 @@
   * GPU resolution (1)
 
 ## 2. Workload-oriented profiling
-* **Team: Zhaobo(owner), (Ziyu?)**
-* **Goal:** collect data reflects the execution efficiency of workloads/pods on different resource configuration
+* **Team: Zhaobo(owner), (Ziyu)
+* **Goal:** 
+  1. collect workload resource utilization data, reflect resource availability of the cluster, for allocator to make decisions based on avaliability
+  2. collect workload behavior data, infer workload type, completion time, for allocator to make decision based similarity, feedback  
+
 * **To-do**
-  * Identify metrics that represent workload characteristics (cpu/gpu/memory util, disk io, network bandwidth, input data size, weight size) 
-  * Collect metrics using existing library (e.g. cadvisor)
-  * Analyze (infer job type, complete time, current iteration, execution stage, performance bottleneck) 
+  * Explore metrics collection library (cadvisor, nvml, metrics-server, nvprof, dcgm)
+  * Identify metrics that represent workload characteristics (cpu/gpu/memory/memcpy util, disk io, network bandwidth) (cuda API call distribution, input data location/size, model type, weight size) 
+  * Analyze (infer job type, complete time, current iteration, execution stage, performance bottleneck, co-location, interference impact)
+  * Dry-run control flow design 
   * Store metrics in a structure way for allocator to learn 
 * **Status**
   * **Investigation & Design (30%)--> Development & Test**
 * **Questions**
-  * dry-run control before scheduling, allowable extra time (offline, collect training data, or customer choice)
+  * dry-run control before scheduling, allowable extra time (offline, collect training data, or customer choice, optional function, switch on/off)
 
 ## 3. GPU sharing and isolation
 * **Team: Hao(owner), Kaijun**
