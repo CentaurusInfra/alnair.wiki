@@ -21,14 +21,17 @@
 * **Goal:** 
   1. Collect workload resource utilization data, reflect resource availability of the cluster, for allocator to make decisions based on availability
   2. Collect workload behavior data, infer workload type, completion time, for allocator to make decision based similarity, feedback (previous execution efficiency)  
-
-* **To-do**
+* **Function**
+  * report GPUs attributes and utilization on each node
+  * monitor DLT jobs behavior, report resource utilization and workload characteristics on each job, store job execution data
+  * provide dry-run function to elastic horovod jobs and store structured execution results with various configurations
+* **Done**
   * Explore metrics collection library (cadvisor, nvml, metrics-server, nvprof, dcgm)
-  * Identify metrics that represent workload characteristics (cpu/gpu/memory/memcpy util, disk io, network bandwidth) (cuda API call distribution, input data location/size, model type, weight size) 
-  * Analyze (infer job type, complete time, current iteration, execution stage, performance bottleneck, co-location, interference impact)
-  * Tag annotations on pod, job, node
-  * Dry-run control flow design 
-  * Store metrics in a structure way for allocator to learn 
+  * Identify metrics that represent workload characteristics (cpu/gpu/memory/memcpy util, disk io, network bandwidth) (cuda API call distribution, input data location/size, model type, weight size)
+* **Todo** 
+  * DLT job annotation tagging (multiple components), results storing (Prometheus)
+  * Characterize jobs (infer job type, complete time, current iteration, execution stage, performance bottleneck, co-location, interference impact)
+  * Dry-run control flow design and implementation
 * **Status**
   * **Investigation & Design (30%)--> Development & Test**
 * **Questions**
