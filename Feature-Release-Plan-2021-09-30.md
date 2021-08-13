@@ -37,7 +37,7 @@
 * **Questions**
   * dry-run control before scheduling, how much extra time is allowed? (offline, collect training data, or customer choice, optional function, switch on/off)
   * the k8s resource used to run DLT, pod, job, or CRD?
-  * do we assume the logs of training jobs are accessible? extract current step and epoch info
+  * do we assume the logs of training jobs are accessible? current step and epoch, current accuracy/loss
 ## 3. GPU sharing and isolation
 * **Team: Hao(owner), Kaijun**
 * **Goal:** Limit memory and threads(computing resources) for container process using CUDA API intercept and MPS two solutions, stretchy goal: a complete Kubernetes device plugin that supports GPU sharing 
