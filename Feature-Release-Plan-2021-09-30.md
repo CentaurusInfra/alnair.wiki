@@ -35,8 +35,9 @@
 * **Status**
   * **Investigation & Design (30%)--> Development & Test**
 * **Questions**
-  * dry-run control before scheduling, allowable extra time (offline, collect training data, or customer choice, optional function, switch on/off)
-
+  * dry-run control before scheduling, how much extra time is allowed? (offline, collect training data, or customer choice, optional function, switch on/off)
+  * the k8s resource used to run DLT, pod, job, or CRD?
+  * do we assume the logs of training jobs are accessible? extract current step and epoch info
 ## 3. GPU sharing and isolation
 * **Team: Hao(owner), Kaijun**
 * **Goal:** Limit memory and threads(computing resources) for container process using CUDA API intercept and MPS two solutions, stretchy goal: a complete Kubernetes device plugin that supports GPU sharing 
@@ -46,7 +47,8 @@
   * Utilization monitoring, grant/reject resource requests from processes
   * Compute resources isolation for AI inference workloads, fair share 
   * MPS solution: configure limits, investigate and mitegate interference 
-  
+* **To-do**
+  * Sort out the methods of isolating memory and thread/core at cuda API level
 * **Status**
   * **Investigation & Design (30%)--> Development & Test**
 * **Questions**
