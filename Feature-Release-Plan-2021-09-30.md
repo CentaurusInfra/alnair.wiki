@@ -52,12 +52,12 @@
   * CUDA API wrapper to intercept memory allocation/de-allocation and kernel launch functions
   * Utilization monitoring, grant/reject resource requests from processes
   * Compute resources isolation for AI inference workloads, fair share 
-  * MPS solution: configure limits, investigate and mitegate interference 
+  * MPS solution: configure limits, investigate and mitigate interference 
 * **To-do**
-  * Introduce Gaia and Kubeshare two implementation methods/principle
+  * Introduce Gaia and KubeShare two implementation methods/principle
   * Sort out the methods of isolating memory and thread/core at cuda API level
 * **Done**
-  * Complete smoke test of using LDPRELOAD, solve segmentation fault caused by symbol missing.
+  * Complete smoke test of using LD_PRELOAD, solve segmentation fault caused by symbol missing.
 * **Status**
   * **Investigation & Design (30%)--> Development & Test**
 * **Questions**
