@@ -13,7 +13,7 @@
   * Get familiar with scheduling framework, e.g. Yoda scheduler 
   * Interference analysis on sharing GPU (6 workloads, 3 type of GPUs, titanX, k80, RTX2080)
 * **To-do**
-  * Finalize interference analysis report, may packing suggestions, and interference metrics
+  * Finalize interference analysis report, maybe packing suggestions, and interference metrics
 * **Status**
   * **Investigation & Design (30%)--> Development & Test**
 * **Questions**
