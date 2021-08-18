@@ -20,7 +20,7 @@
   * do we extend Kubernetes scheduler? or just modify pod yaml (be simple)
   * Migration (3rd release)
   * GPU resolution (1)
-  * Scheduling policy conflicts
+  * Scheduling policy conflicts (e.g. spread v.s. minimize resource fragmentation)
 
 ## 2. Workload-oriented profiling
 * **Team: Zhaobo(owner), Ziyu**
@@ -34,6 +34,7 @@
 * **Done**
   * Explore metrics collection library (cadvisor, nvml, metrics-server, nvprof, dcgm)
   * Identify metrics that represent workload characteristics (cpu/gpu/memory/memcpy util, disk io, network bandwidth) (cuda API call distribution, input data location/size, model type, weight size)
+  * Associate GPU process ID to k8s pod name, and annotate pod with "patch_namespaced_pod" 
 * **To-do** 
   * DLT job annotation tagging (multiple components), results storing (Prometheus)
   * Characterize jobs (infer job type, complete time, current iteration, execution stage, performance bottleneck, co-location, interference impact)
