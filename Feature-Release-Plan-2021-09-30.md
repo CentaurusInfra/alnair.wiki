@@ -48,6 +48,7 @@
   * Compute resources isolation for AI inference workloads, fair share 
   * MPS solution: configure limits, investigate and mitegate interference 
 * **To-do**
+  * Introduce Gaia and Kubeshare two implementation methods/principle
   * Sort out the methods of isolating memory and thread/core at cuda API level
 * **Done**
   * Complete smoke test of using LDPRELOAD, solve segmentation fault caused by symbol missing.
