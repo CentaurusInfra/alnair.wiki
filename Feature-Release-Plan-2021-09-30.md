@@ -11,6 +11,9 @@
   * Define metrics to evaluate allocation results
 * **Done**
   * Get familiar with scheduling framework, e.g. Yoda scheduler 
+  * Interference analysis on sharing GPU (6 workloads, 3 type of GPUs, titanX, k80, RTX2080)
+* **To-do**
+  * Finalize interference analysis report
 * **Status**
   * **Investigation & Design (30%)--> Development & Test**
 * **Questions**
