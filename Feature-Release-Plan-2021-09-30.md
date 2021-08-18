@@ -49,6 +49,8 @@
   * MPS solution: configure limits, investigate and mitegate interference 
 * **To-do**
   * Sort out the methods of isolating memory and thread/core at cuda API level
+* **Done**
+  * Complete smoke test of using LDPRELOAD, solve segmentation fault caused by symbol missing.
 * **Status**
   * **Investigation & Design (30%)--> Development & Test**
 * **Questions**
