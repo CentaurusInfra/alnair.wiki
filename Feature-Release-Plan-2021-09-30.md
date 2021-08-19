@@ -46,7 +46,7 @@
   * the k8s resource used to run DLT, pod, job, or CRD?
   * do we assume the logs of training jobs are accessible? current step and epoch, current accuracy/loss
 ## 3. GPU sharing and isolation
-* **Team: Hao(owner), Kaijun**
+* **Team: Hao(owner)**
 * **Goal:** Limit memory and threads(computing resources) for container process using CUDA API intercept and MPS two solutions, stretchy goal: a complete Kubernetes device plugin that supports GPU sharing 
 
 * **Functions**
