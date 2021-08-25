@@ -35,6 +35,7 @@
   * Explore metrics collection library (cadvisor, nvml, metrics-server, nvprof, dcgm)
   * Identify metrics that represent workload characteristics (cpu/gpu/memory/memcpy util, disk io, network bandwidth) (cuda API call distribution, input data location/size, model type, weight size)
   * Associate GPU process ID to k8s pod name, and annotate pod with "patch_namespaced_pod" 
+  * Patched GPU mem_used to pod, remove annotation after job (GPU processes) is done
 * **To-do** 
   * DLT job annotation tagging (multiple components), results storing (Prometheus)
   * Characterize jobs (infer job type, complete time, current iteration, execution stage, performance bottleneck, co-location, interference impact)
@@ -57,8 +58,10 @@
 * **To-do**
   * Introduce Gaia and KubeShare two implementation methods/principle
   * Sort out the methods of isolating memory and thread/core at cuda API level
+  * Test ML framework response when system/cude reject memory allocation (reach limits), whether training job can keep running with limited memory.
 * **Done**
   * Complete smoke test of using LD_PRELOAD, solve segmentation fault caused by symbol missing.
+  * Demo cuda api intercept with preloaded .so library in docker container, .so library is mounted from host to container.
 * **Status**
   * **Investigation & Design (30%)--> Development & Test**
 * **Questions**
