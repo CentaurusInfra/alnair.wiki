@@ -1,16 +1,16 @@
-Driven by new application
--- big model training...
--- AI Democratization
+* Driven by New Application
+  * Big model training...
+  * AI Democratization
 
-ML Framework
--- Parallelism/resolution...
--- data load
--- compile
+* ML Framework
+  * Parallelism/resolution...
+  * Data load
+  * Compile
 
-Platform Progress
--- end2end workflow
--- MLOps
+* Platform Progress
+  * End2end workflow
+  * MLOps
 
-New Infrastructure
--- Compute/Storage/Network new hardware
--- Disaggregated/Inline
+* New Infrastructure
+  * Compute/Storage/Network new hardware
+  * Disaggregated/Inline
