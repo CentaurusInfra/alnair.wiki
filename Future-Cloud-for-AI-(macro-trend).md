@@ -3,14 +3,16 @@
   * AI Democratization
 
 * ML Framework
-  * Parallelism/resolution...
-  * Data load
-  * Compile
+  * Parallelism/resolution/fault tolerance...
+  * Data loading
+  * Compiler
 
 * Platform Progress
-  * End2end workflow
+  * End-2-end workflow
   * MLOps
 
 * New Infrastructure
-  * Compute/Storage/Network new hardware
-  * Disaggregated/Inline
+  * Hardware changes: Compute/Storage/Network
+  * Architecture changes: Disaggregated/Inline
+
+(currently focus on training related topics, cover inference/serving?)
