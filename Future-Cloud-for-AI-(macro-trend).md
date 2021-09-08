@@ -1,5 +1,5 @@
 * **New Application**
-  * Big model 
+  * Big model (foundation model)
   * AI Democratization
 
 * **ML Framework**
