@@ -11,4 +11,4 @@ DCGM exporter (GPU metrics), nvml (GPU attributes), cadvisor (cpu metrics)
 
 Continuous resource utilization monitoring
 
-Dry-run profiling with different placement configuration
+Self-trigger short-term profiling jobs with different placement configuration
