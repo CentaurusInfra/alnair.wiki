@@ -1,17 +1,17 @@
-* Driven by New Application
-  * Big model training...
+* **New Application**
+  * Big model 
   * AI Democratization
 
-* ML Framework
+* **ML Framework**
   * Parallelism/resolution/fault tolerance...
   * Data loading
   * Compiler
 
-* Platform Progress
+* **Platform Progress**
   * End-2-end workflow
   * MLOps
 
-* New Infrastructure
+* **New Infrastructure**
   * Hardware changes: Compute/Storage/Network
   * Architecture changes: Disaggregated/Inline
 
