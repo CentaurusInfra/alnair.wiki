@@ -16,9 +16,11 @@ Address new AI application requirements (fast, distributed, learn from the envir
 * In-Memory Distributed Object Store
 # Programming and Compute Model
 
-# Use Case
+# Use Case, Evaluation
 # Ecosystem
-
+* RaySGD, Ray Tune, Ray Serve, RLlib, Cluster Launcher
+* Ray on Public cluster
+* Ray on cluster manager (Kubernetes)
 # Reference
 [1]Ray: A Distributed Framework for Emerging AI Applications
 https://arxiv.org/abs/1712.05889
