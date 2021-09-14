@@ -1,4 +1,4 @@
-* **New Application**
+* **New Application (driver)**
   * Big model (foundation model)
   * AI Democratization
 
@@ -10,9 +10,9 @@
 * **Platform Progress**
   * End-2-end workflow
   * MLOps
+  * AutoML
 
 * **New Infrastructure**
   * Hardware changes: Compute/Storage/Network
   * Architecture changes: Disaggregated/Inline
 
-(currently focus on training related topics, cover inference/serving?)
