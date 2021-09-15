@@ -7,10 +7,10 @@ Address new AI application requirements (fast, distributed, learn from the envir
 * Unify the actor and task-parallel abstractions on top of a dynamic task execution engine (?)
 # Programming and Computation Model
 ## Programming Model
-* Tasks
-* Actors
+* Tasks: the execution of remote function on a stateless worker
+* Actors: a stateful computation
 ## Computation Model
-* Dynamic task graph computation model
+* Dynamic task graph computation model: execution of both remote functions and actor methods is automatically triggered by the system when their inputs become available
 # Architecture
 ## Application layer
 * Driver
