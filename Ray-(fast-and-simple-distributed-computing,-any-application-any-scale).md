@@ -19,11 +19,10 @@ Address new AI application requirements (fast, distributed, learn from the envir
 # Use Case, Evaluation
 # Ecosystem
 * RaySGD, Ray Tune, Ray Serve, RLlib
-* Ray on Public cloud: Cluster launcher e.g. on AWS with EC2 instance
-* Ray on cluster manager (Kubernetes): Ray Cluster Operator and CRDs, Pods as nodes
+* Ray on public cloud: [cluster launcher](https://docs.ray.io/en/latest/cluster/cloud.html) e.g. on AWS with EC2 instance
+* Ray on cluster manager ([Kubernetes](https://docs.ray.io/en/latest/cluster/kubernetes.html)): Ray Operator and CRDs, Pods as nodes
 
-Use Ray client to connect to a remote Ray cluster
+Use [Ray client](https://docs.ray.io/en/latest/cluster/ray-client.html) to connect to a remote Ray cluster
 # Reference
-[1]Ray: A Distributed Framework for Emerging AI Applications
-https://arxiv.org/abs/1712.05889
+[1] [Ray: A Distributed Framework for Emerging AI Applications](https://arxiv.org/abs/1712.05889)
 
