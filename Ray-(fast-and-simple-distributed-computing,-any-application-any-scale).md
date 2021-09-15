@@ -10,7 +10,12 @@ Address new AI application requirements (fast, distributed, learn from the envir
 * Driver
 * Worker 
 * Actor
-# Programming Model
+# Programming and Computation Model
+## Programming Model
+* Tasks
+* Actors
+## Computation Model
+* Dynamic task graph computation model
 ##  System layer
 * Global Control Store
 * Bottom-Up Distributed Scheduler
