@@ -26,7 +26,6 @@ Address new AI application requirements (fast, distributed, learn from the envir
 ## RL Applications
 * Evolution Strategies (ES)
 * Proximal Policy Optimization (PPO)
-![](C:\Users\zliu2\OneDrive - Futurewei Technologies\Pictures\RL Application.PNG)
 # Ecosystem
 * RaySGD, Ray Tune, Ray Serve, RLlib
 * Ray on public cloud: [cluster launcher](https://docs.ray.io/en/latest/cluster/cloud.html) e.g. on AWS with EC2 instance
