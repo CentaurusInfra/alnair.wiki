@@ -10,6 +10,7 @@ Address new AI application requirements (fast, distributed, learn from the envir
 * Driver
 * Worker 
 * Actor
+# Programming Model
 ##  System layer
 * Global Control Store
 * Bottom-Up Distributed Scheduler
