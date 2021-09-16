@@ -16,3 +16,7 @@
   * Hardware changes: Compute/Storage/Network
   * Architecture changes: Disaggregated/Inline
 
+
+* **New Model**
+  * Cloud of Cloud
+  * Distributed Cloud
