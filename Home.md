@@ -1,1 +1,11 @@
-Welcome to the alnair wiki!
+Welcome to the Alnair wiki!
+
+Below is a list of user documents and design documents that can help you quickly get familiar with Alnair.
+
+# Build and Setup
+
+
+# Documents
+Below are some overview, talks and design documents that will help you understand key features in Alnair.
+* Overview
+  * [Alnair Overview](https://docs.google.com/presentation/d/1vnrPUmDfbns3BvHvcJzFO87M6KfU3QKY/)
