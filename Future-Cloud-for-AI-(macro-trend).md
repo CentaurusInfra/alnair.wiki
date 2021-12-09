@@ -9,6 +9,7 @@
      * [**Run:AI**](https://www.run.ai/), a platform for AI virtualization and orchestration, with advanced GPU pool management and Kubernetes based scheduling.
      * [**CNVRG**](https://cnvrg.io/), a full stack machine learning operation system, all-in-one ML platform, optimized for the on premise enterprise.
      * [**Anyscale**](https://www.anyscale.com/ray-open-source), a universal framework for distributed computing, Ray applications, eliminates infrastructure and cluster management.
+     * [**Omniverse**](https://developer.nvidia.com/nvidia-omniverse-platform), a scalable, multi-GPU real-time reference development platform for 3D simulation and design collaboration.
      * [**Modzy**](https://www.modzy.com/), a secure ModelOps and MLOps platform for businesses to deploy, manage, and get value from AI at scale.
      * [**DataRobot**](https://www.datarobot.com/), AI cloud, a unified platform for all users, all data types and all environments, convert insights to decision
 
