@@ -1,5 +1,5 @@
 ##  **AI Platform (AI Cloud)**
-  * **Unified Data and AI.** Bring data injection, preprocessing, feature store together to training and serving, same platform
+  * **Unified Data and AI.** Bring data loading, preprocessing, feature store together to training and serving, same platform
   * **Anyscale** (0->Max) & **Anywhere** (public cloud, private cloud, edge).
   * **AutoML.** end-2-end process automation, hyper-parameter tuning and input space auto search
   * **ModelOps.** Extend MLOps, focus on enterprise model operationalization
