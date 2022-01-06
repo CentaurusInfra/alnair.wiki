@@ -42,7 +42,11 @@ Owner: Zhaobo
 * MLPerf benchmark
 * Average job completion time benchmark (Group of jobs), cluster resource utilization
 
-**[AI Matrix](https://github.com/alibaba/ai-matrix/blob/master/README.md) from Ali**
+**[Ali AI Matrix](https://github.com/alibaba/ai-matrix/blob/master/README.md)**
+
+**[Nvidia DeepLearning Example](https://github.com/NVIDIA/DeepLearningExamples)**
+
+**[Amazon SageMaker Example](https://github.com/aws/amazon-sagemaker-examples/)**
 ## 2. Workload Performance Monitoring 
 Owner: Steven
 * Track and report Pytorch/Tensorflow/Horovod job execution performance and bottleneck with Nsight and Tensorboard
