@@ -9,3 +9,6 @@ Below is a list of user documents and design documents that can help you quickly
 Below are some overview, talks and design documents that will help you understand key features in Alnair.
 * Overview
   * [Alnair Overview](https://docs.google.com/presentation/d/1vnrPUmDfbns3BvHvcJzFO87M6KfU3QKY/)
+
+* Cluster Setup
+  * [Installation Steps](https://github.com/CentaurusInfra/alnair/wiki/Alnair-Installation-Guide)
