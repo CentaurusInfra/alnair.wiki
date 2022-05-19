@@ -11,7 +11,7 @@ Below are some overview, talks and design documents that will help you understan
   * [Alnair Overview](https://docs.google.com/presentation/d/1vnrPUmDfbns3BvHvcJzFO87M6KfU3QKY/)
 * Scope
   * Resource utilization improvement
-    * GPU sharing + intelligent workload placement
+    * GPU sharing 
   * Intelligent scheduling (workload placement)
     * co-scheduling, predictive placement, complementary placement
   * Cross-stack multi-functional profiler
