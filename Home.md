@@ -6,7 +6,7 @@
 * **Intelligent scheduling (workload placement)**
   * co-scheduling, predictive placement, complementary placement
 * **Cross-stack multi-functional profiler**
-  * user transparency, built-in intelligence
+  * built-in intelligence, open metrics standard, application-level profiling with user transparency, and cross level correlation
 * **In-memory distributed caching**
   * content based hashing, intelligent shared caching layer
 * **Elastic training framework**
