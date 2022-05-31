@@ -40,7 +40,8 @@ Prebuilt binaries are available to download at [https://www.alluxio.io/download]
 
 Download and start an Alluxio master and a worker. More details can be found in [documentation](https://docs.alluxio.io/os/user/stable/en/deploy/Running-Alluxio-On-Docker.html).
 
-`# Create a network for connecting Alluxio containers
+```
+# Create a network for connecting Alluxio containers
 $ docker network create alluxio_nw
 # Create a volume for storing ufs data
 $ docker volume create ufs
@@ -50,6 +51,7 @@ $ docker run -d --net=alluxio_nw \
     --name=alluxio-master \
     -v ufs:/opt/alluxio/underFSStorage \
     alluxio/alluxio master
+
 # Launch the Alluxio worker
 $ export ALLUXIO_WORKER_RAMDISK_SIZE=1G
 $ docker run -d --net=alluxio_nw \
@@ -58,15 +60,15 @@ $ docker run -d --net=alluxio_nw \
     -v ufs:/opt/alluxio/underFSStorage \
     -e ALLUXIO_JAVA_OPTS="-Dalluxio.worker.ramdisk.size=${ALLUXIO_WORKER_RAMDISK_SIZE} -Dalluxio.master.hostname=alluxio-master" \
     alluxio/alluxio worker
-`
+```
 
 ## MacOS Homebrew
 `$ brew install alluxio`
 
 ## Cloning & Building Code From Github
 
-`
-git clone 
+```
+```
 
 Please note that Alluxio can be deployed using all of the below methods. An in-depth description is beyond the scope of this page, but the user is encouraged to follow these links -
 1. [Single Node Local Experimental Deployment](https://docs.alluxio.io/ee/user/stable/en/deploy/Running-Alluxio-Locally.html)
@@ -81,9 +83,6 @@ Feel free to checkout the web interface of our Alluxio Cluster at [Alluxio Clust
 
 Our current cluster consists of a single master node at IP address 10.145.41.28, i.e., node v2r2-dfx8, serving port 19999 and below set of workers:
 
-<html>
-<body>
-<!--StartFragment--><h5 style="box-sizing: border-box; margin-bottom: 0.5rem; font-weight: 500; line-height: 1.2; font-size: 1.17188rem; margin-top: 0px; color: rgb(255, 255, 255); font-family: Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(34, 34, 34); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">Live Workers</h5>
 
 Node Name | Last Heartbeat | State | Block Count | Workers Capacity | Space Used | Space Usage
 -- | -- | -- | -- | -- | -- | --
