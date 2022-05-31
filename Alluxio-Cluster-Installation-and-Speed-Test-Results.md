@@ -92,9 +92,20 @@ Node IP/FQDN | Role | Worker Capacity
 10.145.41.37 | Worker | 62.51GB
 blue4 | Worker | 100.00GB
 titan34 | Worker | 100.00GB
-*TOTAL* | All Workers | *387.54 GB*
+**TOTAL** | All Workers | **387.54 GB**
 
 ## Test Results
+
+...
+
+
+Jobs | Mask-RCNN | Load time | Cifar10-Classifier | Load time
+-- | -- | -- | -- | --
+NFS | 4m31s | 28s | 1m58s | 4s
+Local Dir | 4m22s | 24s | 1m56s | 3s
+Alluxio | 4m50s | 20s | 2m 8s | 8s
+
+
 
 |                 | Read (dd 512K 512) | Write(dd 512K 512) | Read Cifar10 dataset | Read XXX |
 |-----------------|--------------------|--------------------|----------------------|----------|
