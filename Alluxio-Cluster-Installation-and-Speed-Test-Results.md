@@ -3,6 +3,9 @@
 # Cluster Installation
 
 # Speed Test
+## Alluxio Cluster Spec
+
+## Test Results
 
 |                 | Read (dd 512K 512) | Write(dd 512K 512) | Read Cifar10 dataset | Read XXX |
 |-----------------|--------------------|--------------------|----------------------|----------|
