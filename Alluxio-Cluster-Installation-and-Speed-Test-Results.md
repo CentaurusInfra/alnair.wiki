@@ -86,13 +86,13 @@ Our current cluster consists of a single master node at IP address 10.145.41.28,
 
 Node IP | FQDN | Role | Worker Capacity
 -- | -- | -- | --
+10.145.41.28 | v2r2-dfx-8 | Master | -
 10.145.41.31 | blue4 | Worker | 100.00GB
 10.145.83.34 | titan34 | Worker | 100.00GB
 10.145.41.35 | fw0013513 | Worker | 62.51GB
 10.145.41.36 | fw0013512 | Worker | 62.51GB
 10.145.41.37 | fw0013511 | Worker | 62.51GB
-10.145.41.28 | v2r2-dfx-8 | Master | -
-**TOTAL** | All Workers | **387.54 GB**
+| | **TOTAL** | All Workers | **387.54 GB**
 
 ## Test Results
 
