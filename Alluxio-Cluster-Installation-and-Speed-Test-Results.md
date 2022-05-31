@@ -84,17 +84,14 @@ Feel free to checkout the web interface of our Alluxio Cluster at [Alluxio Clust
 Our current cluster consists of a single master node at IP address 10.145.41.28, i.e., node v2r2-dfx8, serving port 19999 and below set of workers:
 
 
-Node Name | Last Heartbeat | State | Block Count | Workers Capacity | Space Used | Space Usage
--- | -- | -- | -- | -- | -- | --
-10.145.41.35 | 0 | In Service | 24676 | 62.51GB | 7.93GB | 88% Free12% Used
-10.145.41.36 | 0 | In Service | 24679 | 62.51GB | 7.91GB | 88% Free12% Used
-10.145.41.37 | 0 | In Service | 24922 | 62.51GB | 8.07GB | 88% Free12% Used
-blue4 | 0 | In Service | 24680 | 100.00GB | 7.97GB | 93% Free7% Used
-titan34 | 0 | In Service | 31129 | 100.00GB | 10.98GB | 90% Free10% Used
+Worker IP/FQDN | Workers Capacity |
+-- | -- |
+10.145.41.35 | 62.51GB |
+10.145.41.36 | 62.51GB |
+10.145.41.37 | 62.51GB |
+blue4 | 100.00GB |
+titan34 | 100.00GB |
 
-<!--EndFragment-->
-</body>
-</html>
 
 ## Test Results
 
