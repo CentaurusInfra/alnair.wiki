@@ -1,4 +1,4 @@
-# Alluxio Intro
+# Alluxio Introduction
 Alluxio is an open-source virtual distributed file system (VDFS). It started as a research project "Tachyon" at UC Berkeley's AMPLab as Haoyuan Li's Ph.D. Thesis. Alluxio sits between computation and storage in the big data analytics stack. It provides a *data abstraction layer for computation frameworks, enabling applications to connect to numerous storage systems through a common interface*. Alluxio serves as a high performance Cache for the large data to the computation frameworks.
 
 The software is published under the Apache License. At the time of this writing, it's stable version is 2.8.0.
@@ -20,6 +20,9 @@ In addition to providing high performance caching for large datasets, Alluxio al
 The Alluxio provides a FUSE (File System in User Space) POSIX interface and POSIX API, which is a generic solution for the many storage systems supported by Alluxio. Data orchestration and caching features from Alluxio speed up I/O access to frequently used data.
 
 ![image](https://user-images.githubusercontent.com/105383186/171272488-c8cb42b7-efc1-4ddf-989f-2163d8921752.png)
+> > > High Level System Interface Architecture of Alluxio
+
+***
 
 Alluxio can be deployed on-premise, in the cloud (e.g. [Microsoft Azure](https://en.wikipedia.org/wiki/Microsoft_Azure), [AWS](https://en.wikipedia.org/wiki/Amazon_Web_Services), [Google Compute Engine](https://en.wikipedia.org/wiki/Google_Compute_Engine)), or a hybrid cloud environment. It can run on bare-metal or in a containerized environments such as [Kubernetes](https://en.wikipedia.org/wiki/Kubernetes), [Docker](https://en.wikipedia.org/wiki/Docker_(software)), [Apache Mesos](https://en.wikipedia.org/wiki/Apache_Mesos).
 
