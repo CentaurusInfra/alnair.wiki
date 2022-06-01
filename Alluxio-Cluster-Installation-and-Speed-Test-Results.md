@@ -152,15 +152,13 @@ Node Name	Last Heartbeat	State	Block Count	Workers Capacity	Space Used	Space Usa
 10% Used
 
 
-# Helpful Bundled Scripts
-
 # Quick Steps to Check and Remedy Our Alluxio Cluster
 
 (This section is being improved and will be awesome by end of this week.)
 
 First visit the Alluxio Overview page at <master-ip-address-or-fqdn>:19999, and if that does not load, pleae follow below steps:
 
-## Step 1: Stop Alluxio Cluster
+## Step 1: Stopping Alluxio Cluster
 Note: Replace <installed-version> with the version of Alluxio you're currently running or planning to run next.
 
 ```
@@ -185,7 +183,7 @@ done
 rm -f /tmp/alluxio-fuse-mounts
 ```
 
-## Step 2: Start Alluxio Cluster
+## Step 2: Starting Alluxio Cluster
 
 ```
 cd ~nikunj/alluxio-<installed-version>
@@ -204,3 +202,16 @@ done
 # If there are errors now, please share with me (nparekh@futurewei.com) or research or debug them.
 The goal is to bring up the Alluxio cluster up in a clean manner, free of all errors. At this point, often any errors may point to systemic issues - disk full, /tmp full, network issues, **unintended workers in the cluster, or desired workers not reachable, etc.**. If you notice, the file ~/alluxio-<installed-version>/conf/workers contains the list of FQDNs or IP addresses of the desired workers in the Alluxio cluster.
 ```
+
+# Other Helpful Bundled Scripts & Their Purpose
+# | Script | Purpose
+  1  | alluxio | Manage core extensions of the system - try "alluxio", or "alluxio fs"
+  2  | alluxio-common.sh | Internal utility not directlyl used
+  3  | alluxio-masters.sh | Takes a shell command as argument and executes it as a task on all masters. Output stored in logs/task.log
+  4  | alluxio-workers.sh | Takes a shell command as argument and executes it as a task on all masters. Output stored in logs/task.log
+  5  | alluxio-monitor.sh | Accepts arguments to start various helper processes on cluster - the masters, job_masters, workers, job_workers, peoxies, hub_agent, hub_manager, etc
+  6  | alluxio-mount.sh | Utiilty to Mount/Unmount/SudoMount/SudoUnmount the mounts on all workers or local machine. (I personally perfer a shell loop as explained in above section.)
+  7  | alluxio-start.sh | Start various cluster processes and cluster modes depending on arguments
+  8  | alluxio-stop.sh | Stop various cluster processes and cluster modes depending on arguments
+  9  | launch-process | launches an Alluxio processes in foreground, like master, job_master, hub_agent, secondary_master etc
+
