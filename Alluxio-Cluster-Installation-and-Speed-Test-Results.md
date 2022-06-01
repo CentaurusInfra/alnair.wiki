@@ -299,15 +299,16 @@ The goal is to bring up the Alluxio cluster up in a clean manner, free of all er
 
 A helpful tool will be provided for this. For now consider following below steps:
 
-1. Login to any of the Alluxio cluster workers and create a new "FUSE mount" to store your data. Use a path similar to example below. You can also house your data anywhere else as long as your directories are accessible over the NFS mount with any one of the Alluxio workers.
+1. **Load Your Data Into Alluxio:** Login to any of the Alluxio cluster workers and create a new "FUSE mount" to store your data. Use a path similar to example below. You can also house your data anywhere else as long as your directories are accessible over the NFS mount with any one of the Alluxio workers.
 ```
 sudo mkdir -p /mnt/fuse2/rockstar-user/my-rock-concert-experiment/data/
 sudo chown rockstar-user.rockstar-user /mnt/fuse2/rockstar-user/my-rock-concert-experiment/data/
 chmod 0755 /mnt/fuse2/rockstar-user/my-rock-concert-experiment/data/
 ```
-2. Copy your data into that directory
+Now, copy your data into that directory
 `cp -r <source of data> /mnt/fuse2/rockstar-user/my-rock-concert-experiment/data/`
-3. Add this directory as a new FUSE mount into Alluxio
+
+2. **Add FUSE Mount:** Add this directory as a new FUSE mount into Alluxio
 ```
 for worker in `cat ~/alluxio-<installed-version>/conf/workers | grep -v "^#"`; do
     ssh $worker "hostname ;
@@ -316,30 +317,33 @@ for worker in `cat ~/alluxio-<installed-version>/conf/workers | grep -v "^#"`; d
     echo -----;
 done
 ```
-This is a one-time operation. Once the above operation successfully completes, all the data has been hosted "in-memory", in Alluxio and will be served by Alluxio at a high performance, with a high throughput Read and Write speeds, using the FUSE filesystem mount.
+This is a one-time operation per new data (and I am trying to see if we can make it one-time-operation-ever. Once the above operation successfully completes, all the data has been hosted "in-memory", in Alluxio and will be served by Alluxio at a high performance, with a high throughput Read and Write speeds, using the FUSE filesystem mount.
 
 Please verify Alluxio Dashboard to ensure all te data has been persisted, because that can take a long time. However, data is served as soon as above operation has completed without any errors.
 
 (!) If you notice any failed copy operations, please verify that the cluster is indicated to be in a "Healthy" condition on the dashboard, and that no workers are missing and no unintended workers are present in the Workers tab as well as the workers file.
 
-4. Mount the directory in your Kubernetes Job / Pod as a volumeMount, such as shown below:
+3. Mount the directory in your Kubernetes Job / Pod as a **hostPath volumeMount**, as shown below:
 
 ```
+...
 spec:
   containers:
   - name: ...
-    image: centaurusinfra/...
-    command: ["python3", "..."]
+    image: ...
+    command: ...
     volumeMounts:
-    - mountPath: /<path you desired inside of your container that your program is going to use>
-      name: alluxio-rockstar-experiment-data
+    - mountPath: <container dir ...>
+      name: rockstar-data
+
   volumes:
-  - name: alluxio-rockstar-experiment-data
-    hostPath:  # <-- Use hostPath mount and let your experiment run on the Alluxio workers, which are GPUs in the Alluxio cluster
+  - name: rockstar-data
+    hostPath:  # <-- Use hostPath mount. Alluxio will magically provision your data on all GPUs in the Alluxio cluster
       path: /mnt/fuse2/rockstar-user/my-rock-concert-experiment/data/
       type: DirectoryOrCreate  # <-- Use this type
-  restartPolicy: OnFailure
+...
 ```
+
 (A tool will be provided to automatically generate this.)
 
 
