@@ -80,12 +80,11 @@ Please note that Alluxio can be deployed using all of the below methods. An in-d
 1. [Deploying a Cluster With HA](https://docs.alluxio.io/ee/user/stable/en/deploy/Running-Alluxio-On-a-HA-Cluster.html)
 
 # Performance Tests
-## Alluxio Cluster / Test Setup
+## Alluxio Cluster
 
 Feel free to checkout the web interface of our Alluxio Cluster at [Alluxio Cluster Overview](http://10.145.41.28:19999/overview). This interface is provisioned by the Master. The interface allows monitoring of the workers, an overview of the cluster usage, the ability to view various worker and master logs and a live view and control of the metrics and configurations, respectively.
 
 Our current cluster consists of a single master node at IP address 10.145.41.28, i.e., node v2r2-dfx8, serving port 19999 and below set of workers:
-
 
 Node IP | FQDN | Role | Worker Capacity
 -- | -- | -- | --
@@ -97,24 +96,36 @@ Node IP | FQDN | Role | Worker Capacity
 10.145.41.37 | fw0013511 | Worker | 62.51GB
 | | **TOTAL** | All Workers | **387.54 GB**
 
-## Test Results
+## Performance Expectations and Underlying Math
 
 ...
-
-
-Jobs | Mask-RCNN | Load time | Cifar10-Classifier | Load time
--- | -- | -- | -- | --
-NFS | 4m31s | 28s | 1m58s | 4s
-Local Dir | 4m22s | 24s | 1m56s | 3s
-Alluxio | 4m50s | 20s | 2m 8s | 8s
-
-
 
 |                 | Read (dd 512K 512) | Write(dd 512K 512) | Read Cifar10 dataset | Read XXX |
 |-----------------|--------------------|--------------------|----------------------|----------|
 | alluxio         |                    |                    |                      |          |
 | local disk(HDD) |                    |                    |                      |          |
 | NFS disk (HDD)  |                    |                    |                      |          |
+
+## Alluxio Test Setup
+
+After deploying Alluxio on the above cluster, 
+
+(format below thoughts)
+... Alluxio is mounted using FUSE file system in a folder.
+... Alluxio FUSE folder is then mounted as shared volume as a volumeMount in Kubernetes Pod of our test runs
+
+## Test Results
+
+... Each row here represents about a 100 test runs and the numbers are averaged rounded off to two digits.
+
+Jobs | Mask-RCNN | Load time | Cifar10-Classifier | Load time
+-- | -- | -- | -- | --
+NFS | 4m31s | 28s | 1m58s | 5.0s
+Local Dir | 4m22s | 24s | 1m56s | 3.2s
+Alluxio | 4m50s | 20s | 2m 8s | 4.1s
+
+
+
 
 # Notes
 1. root user or non-root user access ...
