@@ -136,12 +136,10 @@ So, we certainly expect robust performance gains from our Alluxio based data orc
 In order to measure the performance, two methods were used:
 
 ## Using "dd" utility to copy files and measure speeds
-It'd be prudent to explain with one example to convey the test setup:
+It'd be prudent to explain with an example to convey the test setup:
 
-Please see the command: `time dd oflag=direct if=/mnt/fuse2/dd-test-0.5k-128k-of of=/tmp/foo bs=512 count=128k`
-
-This command copies input file `/mnt/fuse2/dd-test-0.5k-128k-of`, which is an Alluxio mount, into output file `/tmp/foo`, which is a local disk, by copying 128K blocks of block-size = 512 bytes and measures the system time for the entire operation. The command returns below output:
-```$ time dd oflag=direct if=/mnt/fuse2/dd-test-0.5k-128k-of of=/tmp/foo bs=512 count=128k
+```
+$ time dd oflag=direct if=/mnt/fuse2/dd-test-0.5k-128k-of of=/tmp/foo bs=512 count=128k
 131072+0 records in
 131072+0 records out
 67108864 bytes (67 MB, 64 MiB) copied, 3.8003 s, 17.7 MB/s <-----------------
@@ -150,10 +148,10 @@ real    0m3.844s
 user    0m0.129s
 sys     0m1.161s
 ```
+This indicates that the **READ** speed from Alluxio is ~ 17.7 MBPS. The option **oflag=direct** forces DIRECT data transfer, and skips kernel buffers, forcing true throughput tests. Similar command without the oflag=direct renders MUCH better throughput but is **not the appropriate experiment for Alluxio setup, because we cannot presume kernel buffering unconditionally**.
 
-As you can see, about 17.7 MBPS is reported as the average copy speed, and this indicates the **READ** speed out of Alluxio. The option **oflag=direct** forces DIRECT data transfer, and skips kernel buffers, forcing true throughput tests. Notice below that similar command witout the oflag=direct renders MUCH better throughput but is not the appropriate experiment for Alluxio setup.
-
-```$ time dd  if=/mnt/fuse2/dd-test-0.5k-128k-of of=/tmp/foo bs=512 count=128k
+```
+$ time dd  if=/mnt/fuse2/dd-test-0.5k-128k-of of=/tmp/foo bs=512 count=128k
 131072+0 records in
 131072+0 records out
 67108864 bytes (67 MB, 64 MiB) copied, 0.354625 s, 189 MB/s <--------------------
@@ -177,11 +175,13 @@ Writing: 100.00 %
 Write Speed: 118.88MB/s
 Read Speed: 235799.15MB/S
 ```
+The programmatic approach however does exploit and benefit from kernel buffering.
 
-Below data is collected from a series of above two experiments - with `dd oflag=direct` and with `network-speed.py`. Do note that reading and writing smaller blocks (512 bytes as opposed to 512KB) will be 20x slower (18 MBPS instead of 400+MBPS), but this is not the right test, because storage media designed for large sized data files have LARGER block sizes. For example, default block size on S3 is 64MB and HDFS is 128MB, not 0.5 or 1KB !
+
+* Below data is collected from a series of above two experiments - with `dd oflag=direct` and with `network-speed.py`.
+* Reading and writing smaller blocks (512 bytes as opposed to 512KB) is 20x slower (18 MBPS instead of 400+MBPS), but this is not the right test, because "data" volumes designed for large sized data files have LARGER filesystem block sizes. For example, default block size on S3 is 64MB and HDFS is 128MB, not 0.5 or 1KB or even 64KB !
 
 (All data is in MBPS)
-
 |                 | Read (dd, 512K blocks of size 512K) | Write(dd, 512K blocks of size 512K) | Read Cifar10 dataset | Read Mask-RCNN dataset |
 |-----------------|--------------------|--------------------|----------------------|----------|
 | Alluxio         |       374          |        423         |                      |          |
