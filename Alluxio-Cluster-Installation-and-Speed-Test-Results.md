@@ -1,6 +1,32 @@
 
 (!)  If you're here to remedy our cluster, visit [this section](https://github.com/CentaurusInfra/alnair/wiki/Alluxio-Cluster-Installation-and-Speed-Test-Results#quick-steps-to-check-and-remedy-our-alluxio-cluster).
 
+# Contents
+- [Introduction to Alluxio](#introduction-to-alluxio)
+  * [The Challenge Being Addressed By Data Orchestration Layer](#the-challenge-being-addressed-by-data-orchestration-layer)
+  * [Noteworthy Feature: Lineage and Checkpointing](#noteworthy-feature--lineage-and-checkpointing)
+  * [Who Uses Alluxio](#who-uses-alluxio)
+  * [Who Owns and Manages Alluxio Project](#who-owns-and-manages-alluxio-project)
+- [How To Installation Alluxio Cluster](#how-to-installation-alluxio-cluster)
+  * [Downloads](#downloads)
+  * [Docker](#docker)
+  * [MacOS Homebrew](#macos-homebrew)
+  * [Cloning & Building Code From Github](#cloning---building-code-from-github)
+- [Alnair Alluxio Performance Tests](#alnair-alluxio-performance-tests)
+  * [Our Alluxio Cluster Setup](#our-alluxio-cluster-setup)
+  * [Performance Expectations and Underlying Math](#performance-expectations-and-underlying-math)
+  * [Using "dd" utility to copy files and measure speeds](#using--dd--utility-to-copy-files-and-measure-speeds)
+  * [Running network-speed.py to Measure Data Transfer Speeds](#running-network-speedpy-to-measure-data-transfer-speeds)
+  * [Alluxio Test Setup](#alluxio-test-setup)
+  * [Test Results](#test-results)
+- [Notes](#notes)
+- [Quick Steps to Check and Remedy Our Alluxio Cluster](#quick-steps-to-check-and-remedy-our-alluxio-cluster)
+  * [Step 1: Stopping Alluxio Cluster](#step-1--stopping-alluxio-cluster)
+  * [Step 2: Starting Alluxio Cluster](#step-2--starting-alluxio-cluster)
+- [Other Helpful Bundled Scripts & Their Purpose](#other-helpful-bundled-scripts---their-purpose)
+- [This is all Great. But, How Do I Use Alluxio??](#this-is-all-great-but--how-do-i-use-alluxio--)
+
+
 # Introduction to Alluxio
 Alluxio is an open-source virtual distributed file system (VDFS). It started as a research project "Tachyon" at UC Berkeley's AMPLab as Haoyuan Li's Ph.D. Thesis. Alluxio sits between computation and storage in the big data analytics stack. It provides a *data abstraction layer for computation frameworks, enabling applications to connect to numerous storage systems through a common interface*. Alluxio serves as a high performance Cache for the large data to the computation frameworks.
 
