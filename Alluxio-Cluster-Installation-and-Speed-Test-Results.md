@@ -203,16 +203,16 @@ After deploying Alluxio on the above cluster,
 Jobs | Mask-RCNN | Load time | Cifar10-Classifier | Load time
 -- | -- | -- | -- | --
 NFS | 4m31s | 28s | 1m58s | 5.0s
-Local Dir | 4m22s | 24s | 1m56s | 3.2s
-Alluxio | 4m50s | 20s | 2m 8s | 4.1s
-
+Local Dir | 4m22s | 24s | 1m44s | 3.2s
+Alluxio | 4m20s | 20s | 1m3s | 3.1s
 
 
 
 # Notes
-1. root user or non-root user access ...
-2. node discovery through host name ...
-Live Workers
+1. **Access privilege requirements:** The only time root user access is required is for mounting the data (creating /mnt/fuse2/ dirs)
+2. **Node discovery through host name:** If only a certain GPU nodes can be added as Alluxio workers, then that is a "special case" configuration and appropriate Node Affinity needs to be defined on the Job/Pod spec in order for the deployment to select that node.
+
+# Current Live Workers of our Alluxio Cluster
 Node Name	Last Heartbeat	State	Block Count	Workers Capacity	Space Used	Space Usage
 [10.145.41.35](http://10.145.41.35:30000/)	0	In Service	24676	62.51GB	7.93GB	
 88% Free
