@@ -185,7 +185,9 @@ done
 rm -f /tmp/alluxio-fuse-mounts
 ```
 
-## Step 2: Start Alluxio Cluster If It Was Stopped
+## Step 2: Start Alluxio Cluster
+
+```
 cd ~nikunj/alluxio-<installed-version>
 export PATH=`pwd`/bin:$PATH
 alluxio-start.sh all  SudoMount # This may take 5-7 mins
@@ -201,3 +203,4 @@ done
 # DO NOT ignore any errors.
 # If there are errors now, please share with me (nparekh@futurewei.com) or research or debug them.
 The goal is to bring up the Alluxio cluster up in a clean manner, free of all errors. At this point, often any errors may point to systemic issues - disk full, /tmp full, network issues, **unintended workers in the cluster, or desired workers not reachable, etc.**. If you notice, the file ~/alluxio-<installed-version>/conf/workers contains the list of FQDNs or IP addresses of the desired workers in the Alluxio cluster.
+```
