@@ -1,3 +1,6 @@
+
+(!) If you're here to remedy our cluster, visit this section.
+
 # Alluxio Introduction
 Alluxio is an open-source virtual distributed file system (VDFS). It started as a research project "Tachyon" at UC Berkeley's AMPLab as Haoyuan Li's Ph.D. Thesis. Alluxio sits between computation and storage in the big data analytics stack. It provides a *data abstraction layer for computation frameworks, enabling applications to connect to numerous storage systems through a common interface*. Alluxio serves as a high performance Cache for the large data to the computation frameworks.
 
@@ -147,3 +150,8 @@ Node Name	Last Heartbeat	State	Block Count	Workers Capacity	Space Used	Space Usa
 [titan34](http://titan34:30000/)	0	In Service	31129	100.00GB	10.98GB	
 90% Free
 10% Used
+
+
+# Helpful Bundled Scripts
+
+# Quick Steps to Check and Remedy Our Alluxio Cluster 
