@@ -1,6 +1,8 @@
 
 (!)  If you're here to remedy our cluster, visit [this section](https://github.com/CentaurusInfra/alnair/wiki/Alluxio-Cluster-Installation-and-Speed-Test-Results#quick-steps-to-check-and-remedy-our-alluxio-cluster).
 
+- [Why Data Orchestration](#why-data-orchestration)
+  * [Data Orchestration Whitepaper](#data-orchestration-whitepaper)
 - [Introduction to Alluxio](#introduction-to-alluxio)
   * [The Challenges Being Addressed By Data Orchestration Layer](#the-challenges-being-addressed-by-data-orchestration-layer)
   * [Noteworthy Feature: Lineage and Checkpointing](#noteworthy-feature--lineage-and-checkpointing)
@@ -25,6 +27,13 @@
 - [This is all Great. But, How Do I Use Alluxio??](#this-is-all-great-but--how-do-i-use-alluxio--)
 - [Helpful Notes](#helpful-notes)
 - [References](#references)
+
+# Why Data Orchestration
+Large-scale analytics and AI/ML applications require efficient data access, with data increasingly distributed across multiple data stores in private data centers and clouds. Data platform teams also need the flexibility to introduce new data sources and move to new storage options with minimal changes or downtime for their applications. This paper delves further into what’s driving the need for--and what problems are solved with—an Alluxio data orchestration layer as part of a modern data platform.
+
+## Data Orchestration Whitepaper
+
+Please read the Whitepaper here: https://www.alluxio.io/app/uploads/2019/09/Whitepaper-Why-Data-Orchestration.pdf
 
 # Introduction to Alluxio
 Alluxio is an open-source virtual distributed file system (VDFS). It started as a research project "Tachyon" at UC Berkeley's AMPLab as Haoyuan Li's Ph.D. Thesis. Alluxio sits between computation and storage in the big data analytics stack. It provides a *data abstraction layer for computation frameworks, enabling applications to connect to numerous storage systems through a common interface*. Alluxio serves as a high performance Cache for the large data to the computation frameworks.
@@ -332,6 +341,8 @@ Consider reading up on FUSE filesystem from links in Reference section!
 2. **Node discovery through host name:** If only a certain GPU nodes can be added as Alluxio workers, then that is a "special case" configuration and appropriate Node Affinity needs to be defined on the Job/Pod spec in order for the deployment to select that node.
 
 # References
+1. [Monitor Our Alluxio Cluster: Overview](http://10.145.41.28:19999/overview)
+1. [Alluxio.io](https://www.alluxio.io/)
 1. [Wikipedia: FUSE](https://en.wikipedia.org/wiki/Filesystem_in_Userspace)
 1. [FUSE: The Linux Kernel Docs](https://www.kernel.org/doc/html/latest/filesystems/fuse.html)
 1. [Alluxio FUSE-based POSIX API](https://docs.alluxio.io/os/user/stable/en/api/POSIX-API.html)
