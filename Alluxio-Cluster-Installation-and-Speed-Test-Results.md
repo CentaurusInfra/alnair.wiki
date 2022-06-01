@@ -212,10 +212,11 @@ After deploying Alluxio on the above cluster,
 
 Jobs | Mask-RCNN | Load time | Cifar10-Classifier | Load time
 -- | -- | -- | -- | --
-NFS | 4m31s | 28s | 1m58s | 5.0s
-Local Dir | 4m22s | 24s | 1m44s | 3.2s
-Alluxio | 4m20s | 20s | 1m3s | 3.1s
+NFS | 4m31s | 28s | 1m43s | 5.0s
+Local Dir | 4m22s | 24s | 1m34s | 5.0s
+Alluxio | 4m20s | 24s | 1m41s | 5.0s
 
+_Note that scheduling the pod on to a node, mounting volumes and pulling docker image takes time. These are considerable sometimes and are excluded from the above data._
 
 # Quick Steps to Check and Remedy Our Alluxio Cluster
 
