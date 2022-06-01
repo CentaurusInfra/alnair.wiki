@@ -19,6 +19,7 @@
   * [Alluxio Test Setup](#alluxio-test-setup)
   * [Test Results](#test-results)
 - [Notes](#notes)
+- [Current Live Workers of our Alluxio Cluster](#current-live-workers-of-our-alluxio-cluster)
 - [Quick Steps to Check and Remedy Our Alluxio Cluster](#quick-steps-to-check-and-remedy-our-alluxio-cluster)
   * [Step 1: Stopping Alluxio Cluster](#step-1--stopping-alluxio-cluster)
   * [Step 2: Starting Alluxio Cluster](#step-2--starting-alluxio-cluster)
