@@ -1,14 +1,14 @@
 
 (!)  If you're here to remedy our cluster, visit [this section](https://github.com/CentaurusInfra/alnair/wiki/Alluxio-Cluster-Installation-and-Speed-Test-Results#quick-steps-to-check-and-remedy-our-alluxio-cluster).
 
-# Alluxio Introduction
+# Introduction to Alluxio
 Alluxio is an open-source virtual distributed file system (VDFS). It started as a research project "Tachyon" at UC Berkeley's AMPLab as Haoyuan Li's Ph.D. Thesis. Alluxio sits between computation and storage in the big data analytics stack. It provides a *data abstraction layer for computation frameworks, enabling applications to connect to numerous storage systems through a common interface*. Alluxio serves as a high performance Cache for the large data to the computation frameworks.
 
 The software is published under the Apache License. At the time of this writing, it's stable version is 2.8.0.
 
 In a nutshell, Alluxio is World’s first cloud native, hybrid, Data Orchestration and Caching Service compatible with many clouds and many storages. Alluxio is a clustered system, with the master managing the API interface, and the workers pooling in memory. The total memory available for all data is equal to the sum of RAM exposed to Alluxio by all the workers combined.
 
-## The Challenge Being Addressed By Data orchestration Layer
+## The Challenge Being Addressed By Data Orchestration Layer
 The increasing complexity in the stack creates challenges in multi-fold. Data is siloed in various storage systems, making it difficult for users and applications to find and access the data efficiently. For example, for system developers, it requires more work to integrate a new compute or storage component as a building block to work with the existing ecosystem. For data application developers, understanding and managing the correct way to access different data stores becomes more complex. For end users, accessing data from various and often remote data stores often results in performance penalty and semantics mismatch. For system admins, adding, removing, or upgrading an existing compute or data store or migrating data from one store to another can be arduous if the physical storage has been deeply coupled with all applications.
 To address these challenges, this dissertation proposes an architecture to have a Virtual Distributed File System (VDFS) as a new layer between the compute layer and the storage layer. Adding VDFS into the stack brings many benefits.
 1. Improved Data Read Performance
@@ -17,15 +17,14 @@ To address these challenges, this dissertation proposes an architecture to have 
 
 People have been trying to solve the above challenges by taking the following two approaches: a) create a better (faster, cheaper, or easier to use) storage system, which becomes yet another data silo, or b) create a better (faster, easier to program, or more generic) computation framework, which is either and try to convince the ecosystem that a single framework can address all workloads. However, over the past four decades, we have seen that neither of the two approaches have worked.
 
-## Noteworthy Feature: Lineage and Checkpointing
-In addition to providing high performance caching for large datasets, Alluxio also utilizes the concept of Checkpointing, termed as "Lineage". Alluxio allows every job in a DAG of jobs to submit a "lineage" (similar to a dependency) information describing how to produce the ouptut for that particular job from the given input. If the job is lost, the lineage automatically guarantees that Alluxio can recompute by re-executing the lost job. This also makes Alluxio fault-tolerant as long as the scheduled jobs are *deterministic*.
-
-The Alluxio provides a FUSE (File System in User Space) POSIX interface and POSIX API, which is a generic solution for the many storage systems supported by Alluxio. Data orchestration and caching features from Alluxio speed up I/O access to frequently used data.
 
 ![image](https://user-images.githubusercontent.com/105383186/171272488-c8cb42b7-efc1-4ddf-989f-2163d8921752.png)
 > > > High Level System Interface Architecture of Alluxio
 
-***
+## Noteworthy Feature: Lineage and Checkpointing
+In addition to providing high performance caching for large datasets, Alluxio also utilizes the concept of Checkpointing, termed as "Lineage". Alluxio allows every job in a DAG of jobs to submit a "lineage" (similar to a dependency) information describing how to produce the ouptut for that particular job from the given input. If the job is lost, the lineage automatically guarantees that Alluxio can recompute by re-executing the lost job. This also makes Alluxio fault-tolerant as long as the scheduled jobs are *deterministic*.
+
+The Alluxio provides a FUSE (File System in User Space) POSIX interface and POSIX API, which is a generic solution for the many storage systems supported by Alluxio. Data orchestration and caching features from Alluxio speed up I/O access to frequently used data.
 
 Alluxio can be deployed on-premise, in the cloud (e.g. [Microsoft Azure](https://en.wikipedia.org/wiki/Microsoft_Azure), [AWS](https://en.wikipedia.org/wiki/Amazon_Web_Services), [Google Compute Engine](https://en.wikipedia.org/wiki/Google_Compute_Engine)), or a hybrid cloud environment. It can run on bare-metal or in a containerized environments such as [Kubernetes](https://en.wikipedia.org/wiki/Kubernetes), [Docker](https://en.wikipedia.org/wiki/Docker_(software)), [Apache Mesos](https://en.wikipedia.org/wiki/Apache_Mesos).
 
@@ -73,8 +72,7 @@ $ docker run -d --net=alluxio_nw \
 
 ## Cloning & Building Code From Github
 
-```
-```
+`git clone https://github.com/Alluxio/alluxio.git`
 
 Please note that Alluxio can be deployed using all of the below methods. An in-depth description is beyond the scope of this page, but the user is encouraged to follow these links -
 1. [Single Node Local Experimental Deployment](https://docs.alluxio.io/ee/user/stable/en/deploy/Running-Alluxio-Locally.html)
@@ -82,8 +80,8 @@ Please note that Alluxio can be deployed using all of the below methods. An in-d
 1. [Deploying on Kubernetes](https://docs.alluxio.io/ee/user/stable/en/deploy/Running-Alluxio-On-Kubernetes.html)
 1. [Deploying a Cluster With HA](https://docs.alluxio.io/ee/user/stable/en/deploy/Running-Alluxio-On-a-HA-Cluster.html)
 
-# Performance Tests
-## Alluxio Cluster
+# Alnair Alluxio Performance Tests
+## Our Alluxio Cluster Setup
 
 Feel free to checkout the web interface of our Alluxio Cluster at [Alluxio Cluster Overview Dashboard](http://10.145.41.28:19999/overview). This interface is provisioned by the Master. The dashboard interface allows monitoring of the workers, an overview of the cluster usage, the ability to view various worker and master logs and a live view and control of the metrics and configurations, respectively.
 
@@ -101,11 +99,66 @@ Node IP | FQDN | Role | Worker Capacity
 
 ## Performance Expectations and Underlying Math
 
-...
+Before evaluating and confirming Alluxio integration as our data orchestration platform, we wanted to compute mathematically and also measure the performances of various means of serving data for our AI platform needs. To do that, we measured below data transfer speeds using the indicated methods:
 
-|                 | Read (dd 512K 512) | Write(dd 512K 512) | Read Cifar10 dataset | Read XXX |
+1. NETWORK: We used `iperf3 -s` to measure our network's bandwidth and found that our network is capable to transfer data up to 1 GBPS Read and several 100 MBPS Write speeds, but with caching in place.
+2. LOCAL HDD: We also measured the performance of local hard drives and depending on the type (HDD, SSD..) the performance was "good". This was measured using `sudo hdparm -Tt /dev/sdc`.
+3. Please note that "good" here is an oversimplification to convey that - read and write access into cloud storages will be the slowest possible way to serve data because a large volume of data is being served over the internet, such as from S3 or Azure Storage. In contrast, the volume data accesses using NFS mounts will be an order of magnitude faster, but will be an order of magnitude slower than bulk data accesses into local disks. Also an SSD (Solid State Drive) will offer much after access times than HDD (magnetic hard disks).
+4. The fastest way to serve volume data is to keep it all in memory either on the GPU, in the GPU memory on which the training is being run OR be served by an always-in-memory zero-copy data orchestration system, such as Alluxio.
+
+So, we certainly expect robust performance gains from our Alluxio based data orchestration, 1000s of times faster than other alternatives mentioned above.
+
+In order to measure the performance, two methods were used:
+
+## Using "dd" utility to copy files and measure speeds
+It'd be prudent to explain with one example to convey the test setup:
+
+Please see the command: `time dd oflag=direct if=/mnt/fuse2/dd-test-0.5k-128k-of of=/tmp/foo bs=512 count=128k`
+
+This command copies input file `/mnt/fuse2/dd-test-0.5k-128k-of`, which is an Alluxio mount, into output file `/tmp/foo`, which is a local disk, by copying 128K blocks of block-size = 512 bytes and measures the system time for the entire operation. The command returns below output:
+```$ time dd oflag=direct if=/mnt/fuse2/dd-test-0.5k-128k-of of=/tmp/foo bs=512 count=128k
+131072+0 records in
+131072+0 records out
+67108864 bytes (67 MB, 64 MiB) copied, 3.8003 s, 17.7 MB/s <-----------------
+
+real    0m3.844s
+user    0m0.129s
+sys     0m1.161s
+```
+
+As you can see, about 17.7 MBPS is reported as the average copy speed, and this indicates the **READ** speed out of Alluxio. The option **oflag=direct** forces DIRECT data transfer, and skips kernel buffers, forcing true throughput tests. Notice below that similar command witout the oflag=direct renders MUCH better throughput but is not the appropriate experiment for Alluxio setup.
+
+```$ time dd  if=/mnt/fuse2/dd-test-0.5k-128k-of of=/tmp/foo bs=512 count=128k
+131072+0 records in
+131072+0 records out
+67108864 bytes (67 MB, 64 MiB) copied, 0.354625 s, 189 MB/s <--------------------
+
+real    0m0.357s
+user    0m0.084s
+sys     0m0.273s
+```
+
+## Running network-speed.py to Measure Data Transfer Speeds
+We also measured volume data transfer speeds programmatically. Please find the code here: <tbd>
+
+```
+$ python3 network-speed.py
+Enter Drive Path: /mnt/fuse2/dd-test-0.5k-128k-of
+Enter Block Size in Bytes: 512
+Enter Number of blocks: 131072
+Writing: 0.39 %  # <------------ This counter counts to 100% and provides below report after
+...
+Writing: 100.00 %
+Write Speed: 118.88MB/s
+Read Speed: 235799.15MB/S
+```
+
+Below data is collected from a series of above two experiments - with `dd oflag=direct` and with `network-speed.py`. Do note that reading and writing smaller blocks (512 bytes as opposed to 512KB) will be 20x slower (18 MBPS instead of 400+MBPS), but this is not the right test, because storage media designed for large sized data files have LARGER block sizes. For example, default block size on S3 is 64MB and HDFS is 128MB, not 0.5 or 1KB !
+
+
+|                 | Read (dd, 512K blocks of size 512K) | Write(dd, 512K blocks of size 512K) | Read Cifar10 dataset | Read Mask-RCNN dataset |
 |-----------------|--------------------|--------------------|----------------------|----------|
-| alluxio         |                    |                    |                      |          |
+| Alluxio         |       425mbps             |        423mbps            |                      |          |
 | local disk(HDD) |                    |                    |                      |          |
 | NFS disk (HDD)  |                    |                    |                      |          |
 
