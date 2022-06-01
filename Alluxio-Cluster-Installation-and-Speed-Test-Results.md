@@ -85,7 +85,7 @@ Please note that Alluxio can be deployed using all of the below methods. An in-d
 # Performance Tests
 ## Alluxio Cluster
 
-Feel free to checkout the web interface of our Alluxio Cluster at [Alluxio Cluster Overview](http://10.145.41.28:19999/overview). This interface is provisioned by the Master. The interface allows monitoring of the workers, an overview of the cluster usage, the ability to view various worker and master logs and a live view and control of the metrics and configurations, respectively.
+Feel free to checkout the web interface of our Alluxio Cluster at [Alluxio Cluster Overview Dashboard](http://10.145.41.28:19999/overview). This interface is provisioned by the Master. The dashboard interface allows monitoring of the workers, an overview of the cluster usage, the ability to view various worker and master logs and a live view and control of the metrics and configurations, respectively.
 
 Our current cluster consists of a single master node at IP address 10.145.41.28, i.e., node v2r2-dfx8, serving port 19999 and below set of workers:
 
@@ -156,7 +156,7 @@ Node Name	Last Heartbeat	State	Block Count	Workers Capacity	Space Used	Space Usa
 
 (This section is being improved and will be awesome by end of this week.)
 
-First visit the Alluxio Overview page at <master-ip-address-or-fqdn>:19999, and if that does not load, pleae follow below steps:
+First visit the Alluxio Overview dashboard at <master-ip-address-or-fqdn>:19999, and if that does not load, pleae follow below steps:
 
 ## Step 1: Stopping Alluxio Cluster
 Note: Replace <installed-version> with the version of Alluxio you're currently running or planning to run next.
@@ -216,3 +216,51 @@ The goal is to bring up the Alluxio cluster up in a clean manner, free of all er
 |    8  |  `alluxio-stop.sh`  |  Stop various cluster processes and cluster modes depending on arguments
 |    9  |  `launch-process`  |  Launches an Alluxio processes in foreground, like master, job_master, hub_agent, secondary_master etc
 
+# This is all Great. But, How Do I Use Alluxio??
+
+A helpful tool will be provided for this. For now consider following below steps:
+
+1. Login to any of the Alluxio cluster workers and create a new "FUSE mount" to store your data. Use a path similar to example below. You can also house your data anywhere else as long as your directories are accessible over the NFS mount with any one of the Alluxio workers.
+```
+sudo mkdir -p /mnt/fuse2/rockstar-user/my-rock-concert-experiment/data/
+sudo chown rockstar-user.rockstar-user /mnt/fuse2/rockstar-user/my-rock-concert-experiment/data/
+chmod 0755 /mnt/fuse2/rockstar-user/my-rock-concert-experiment/data/
+```
+2. Copy your data into that directory
+`cp -r <source of data> /mnt/fuse2/rockstar-user/my-rock-concert-experiment/data/`
+3. Add this directory as a new FUSE mount into Alluxio
+```
+for worker in `cat ~/alluxio-<installed-version>/conf/workers | grep -v "^#"`; do
+    ssh $worker "hostname ;
+        echo "^^^^^";
+        cd alluxio-<installed-version>/ && ./integration/fuse/bin/alluxio-fuse mount -o allow_other,nonempty /mnt/fuse2/rockstar-user/my-rock-concert-experiment/data/ /alluxio-data/rockstar-user/my-rockstar-concern-experiment/data";
+    echo -----;
+done
+```
+This is a one-time operation. Once the above operation successfully completes, all the data has been hosted "in-memory", in Alluxio and will be served by Alluxio at a high performance, with a high throughput Read and Write speeds, using the FUSE filesystem mount.
+
+Please verify Alluxio Dashboard to ensure all te data has been persisted, because that can take a long time. However, data is served as soon as above operation has completed without any errors.
+
+(!) If you notice any failed copy operations, please verify that the cluster is indicated to be in a "Healthy" condition on the dashboard, and that no workers are missing and no unintended workers are present in the Workers tab as well as the workers file.
+4. Mount the directory in your Kubernetes Job / Pod as a volumeMount, such as shown below:
+
+```
+spec:
+  containers:
+  - name: ...
+    image: centaurusinfra/...
+    command: ["python3", "..."]
+    volumeMounts:
+    - mountPath: /<path you desired inside of your container that your program is going to use>
+      name: alluxio-rockstar-experiment-data
+  volumes:
+  - name: alluxio-rockstar-experiment-data
+    hostPath:  # <-- Use hostPath mount and let your experiment run on the Alluxio workers, which are GPUs in the Alluxio cluster
+      path: /mnt/fuse2/rockstar-user/my-rock-concert-experiment/data/
+      type: DirectoryOrCreate  # <-- Use this type
+  restartPolicy: OnFailure
+```
+(A tool will be provided to automatically generate this.)
+
+
+Consider reading up on FUSE filesystem!
