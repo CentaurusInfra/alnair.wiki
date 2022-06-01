@@ -204,14 +204,15 @@ The goal is to bring up the Alluxio cluster up in a clean manner, free of all er
 ```
 
 # Other Helpful Bundled Scripts & Their Purpose
-# | Script | Purpose
-  1  | alluxio | Manage core extensions of the system - try "alluxio", or "alluxio fs"
-  2  | alluxio-common.sh | Internal utility not directlyl used
-  3  | alluxio-masters.sh | Takes a shell command as argument and executes it as a task on all masters. Output stored in logs/task.log
-  4  | alluxio-workers.sh | Takes a shell command as argument and executes it as a task on all masters. Output stored in logs/task.log
-  5  | alluxio-monitor.sh | Accepts arguments to start various helper processes on cluster - the masters, job_masters, workers, job_workers, peoxies, hub_agent, hub_manager, etc
-  6  | alluxio-mount.sh | Utiilty to Mount/Unmount/SudoMount/SudoUnmount the mounts on all workers or local machine. (I personally perfer a shell loop as explained in above section.)
-  7  | alluxio-start.sh | Start various cluster processes and cluster modes depending on arguments
-  8  | alluxio-stop.sh | Stop various cluster processes and cluster modes depending on arguments
-  9  | launch-process | launches an Alluxio processes in foreground, like master, job_master, hub_agent, secondary_master etc
+|  |  Bundled Alluxio Script  |  Purpose
+|  --  | --  |  --
+|    1  |  alluxio |  Manage core extensions of the system - try "alluxio", or "alluxio fs"
+|    2  |  alluxio- common.sh  |  Internal utility not directlyl used
+|    3  |  alluxio-masters.sh  |  Takes a shell command as argument and executes it as a task on all masters. Output stored in logs/task.log
+|    4  |  alluxio-workers.sh  |  Takes a shell command as argument and executes it as a task on all masters. Output stored in logs/task.log
+|    5  |  alluxio-monitor.sh  |  Accepts arguments to start various helper processes on cluster - the masters, job_masters, workers, job_workers, peoxies, hub_agent, hub_manager, etc
+|    6  |  alluxio-mount.sh  |  Utiilty to Mount/Unmount/SudoMount/SudoUnmount the mounts on all workers or local machine. (I personally perfer a shell loop as explained in above section.)
+|   7  |  alluxio-start.sh  |  Start various cluster processes and cluster modes depending on arguments
+|    8  |  alluxio-stop.sh  |  Stop various cluster processes and cluster modes depending on arguments
+|    9  |  launch-process  |  Launches an Alluxio processes in foreground, like master, job_master, hub_agent, secondary_master etc
 
