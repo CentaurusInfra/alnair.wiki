@@ -155,12 +155,13 @@ Read Speed: 235799.15MB/S
 
 Below data is collected from a series of above two experiments - with `dd oflag=direct` and with `network-speed.py`. Do note that reading and writing smaller blocks (512 bytes as opposed to 512KB) will be 20x slower (18 MBPS instead of 400+MBPS), but this is not the right test, because storage media designed for large sized data files have LARGER block sizes. For example, default block size on S3 is 64MB and HDFS is 128MB, not 0.5 or 1KB !
 
+(All data is in MBPS)
 
 |                 | Read (dd, 512K blocks of size 512K) | Write(dd, 512K blocks of size 512K) | Read Cifar10 dataset | Read Mask-RCNN dataset |
 |-----------------|--------------------|--------------------|----------------------|----------|
-| Alluxio         |       425mbps             |        423mbps            |                      |          |
-| local disk(HDD) |                    |                    |                      |          |
-| NFS disk (HDD)  |                    |                    |                      |          |
+| Alluxio         |       374          |        423         |                      |          |
+| local disk(HDD) |       210          |        202         |                      |          |
+| NFS disk (HDD)  |       117          |         85         |                      |          |
 
 ## Alluxio Test Setup
 
