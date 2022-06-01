@@ -1,12 +1,11 @@
 
 (!)  If you're here to remedy our cluster, visit [this section](https://github.com/CentaurusInfra/alnair/wiki/Alluxio-Cluster-Installation-and-Speed-Test-Results#quick-steps-to-check-and-remedy-our-alluxio-cluster).
 
-# Contents
 - [Introduction to Alluxio](#introduction-to-alluxio)
-  * [The Challenge Being Addressed By Data Orchestration Layer](#the-challenge-being-addressed-by-data-orchestration-layer)
+  * [The Challenges Being Addressed By Data Orchestration Layer](#the-challenges-being-addressed-by-data-orchestration-layer)
   * [Noteworthy Feature: Lineage and Checkpointing](#noteworthy-feature--lineage-and-checkpointing)
-  * [Who Uses Alluxio](#who-uses-alluxio)
-  * [Who Owns and Manages Alluxio Project](#who-owns-and-manages-alluxio-project)
+  * [Alluxio User-base](#alluxio-user-base)
+  * [Alluxio Owners and Managers](#alluxio-owners-and-managers)
 - [How To Installation Alluxio Cluster](#how-to-installation-alluxio-cluster)
   * [Downloads](#downloads)
   * [Docker](#docker)
@@ -34,7 +33,7 @@ The software is published under the Apache License. At the time of this writing,
 
 In a nutshell, Alluxio is World’s first cloud native, hybrid, Data Orchestration and Caching Service compatible with many clouds and many storages. Alluxio is a clustered system, with the master managing the API interface, and the workers pooling in memory. The total memory available for all data is equal to the sum of RAM exposed to Alluxio by all the workers combined.
 
-## The Challenge Being Addressed By Data Orchestration Layer
+## The Challenges Being Addressed By Data Orchestration Layer
 The increasing complexity in the stack creates challenges in multi-fold. Data is siloed in various storage systems, making it difficult for users and applications to find and access the data efficiently. For example, for system developers, it requires more work to integrate a new compute or storage component as a building block to work with the existing ecosystem. For data application developers, understanding and managing the correct way to access different data stores becomes more complex. For end users, accessing data from various and often remote data stores often results in performance penalty and semantics mismatch. For system admins, adding, removing, or upgrading an existing compute or data store or migrating data from one store to another can be arduous if the physical storage has been deeply coupled with all applications.
 To address these challenges, this dissertation proposes an architecture to have a Virtual Distributed File System (VDFS) as a new layer between the compute layer and the storage layer. Adding VDFS into the stack brings many benefits.
 1. Improved Data Read Performance
@@ -56,10 +55,10 @@ Alluxio can be deployed on-premise, in the cloud (e.g. [Microsoft Azure](https:/
 
 More information can be found [here](https://escholarship.org/uc/item/4n80320w).
 
-## Who Uses Alluxio
+## Alluxio User-base
 Alluxio is used in production to manage Petabytes of data in many leading companies, with the largest deployment exceeding 3,000 nodes. You can find more use cases at [Powered by Alluxio](https://www.alluxio.io/powered-by-alluxio) or visit our first community conference ([Data Orchestration Summit](https://www.alluxio.io/data-orchestration-summit-2019/)) to learn from other community members!
 
-## Who Owns and Manages Alluxio Project
+## Alluxio Owners and Managers
 Alluxio Open Source Foundation is the owner of Alluxio project. Project operation is done by Alluxio Project Management Committee (PMC). You can checkout more details in its structure and how to join Alluxio PMC [here](https://github.com/Alluxio/alluxio/wiki/Alluxio-Project-Management-Committee-(PMC)).
 
 # How To Installation Alluxio Cluster
