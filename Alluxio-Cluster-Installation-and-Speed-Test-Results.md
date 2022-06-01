@@ -154,4 +154,50 @@ Node Name	Last Heartbeat	State	Block Count	Workers Capacity	Space Used	Space Usa
 
 # Helpful Bundled Scripts
 
-# Quick Steps to Check and Remedy Our Alluxio Cluster 
+# Quick Steps to Check and Remedy Our Alluxio Cluster
+
+(This section is being improved and will be awesome by end of this week.)
+
+First visit the Alluxio Overview page at <master-ip-address-or-fqdn>:19999, and if that does not load, pleae follow below steps:
+
+## Step 1: Stop Alluxio Cluster
+Note: Replace <installed-version> with the version of Alluxio you're currently running or planning to run next.
+
+```
+ssh <master>  # In our case, master is v2r2-dfx-8, or 10.145.41.28
+cd ~nikunj/alluxio-<installed-version>
+export PATH=`pwd`/bin:$PATH
+alluxio-stop.sh all  # This may take 3-5 mins
+
+for worker in `cat ~/alluxio-<installed-version>/conf/workers | grep -v "^#"`; do
+  ssh $worker "cd alluxio-<installed-version> && ./integration/fuse/bin/alluxio-fuse mount";
+done | awk '{print $2}' | sort -u > /tmp/alluxio-fuse-mounts
+
+for worker in `cat ~/alluxio-<installed-version>/conf/workers | grep -v "^#"`; do
+  for mountpoint in `cat /tmp/alluxio-fuse-mounts`; do
+    ssh $worker "cd alluxio-<installed-version> && ./integration/fuse/bin/alluxio-fuse umount $mountpoint"
+  done
+  echo "Worker $worker cleaned"
+done
+# You may want to ignore any errors in above loop / command. The goal is to stop every JVM related to Alluxio so that we get a clean stop of the cluster. So, you might need to force kill any processes (JVMs), or not, depending on errors, if there were any.
+
+# Keep this file if you'd restart the same mounts later. If existing mounts no longer mater, delete this file.
+rm -f /tmp/alluxio-fuse-mounts
+```
+
+## Step 2: Start Alluxio Cluster If It Was Stopped
+cd ~nikunj/alluxio-<installed-version>
+export PATH=`pwd`/bin:$PATH
+alluxio-start.sh all  SudoMount # This may take 5-7 mins
+
+# Please note that if file /tmp/alluxio-fuse-mounts from 
+for worker in `cat ~/alluxio-<installed-version>/conf/workers | grep -v "^#"`; do
+  for mountpoint in `cat /tmp/alluxio-fuse-mounts`; do
+    ssh $worker "cd alluxio-<installed-version> && ./integration/fuse/bin/alluxio-fuse mount -o allow_other,nonempty $mountpoint"
+  done
+  echo "Worker $worker cleaned"
+done
+
+# DO NOT ignore any errors.
+# If there are errors now, please share with me (nparekh@futurewei.com) or research or debug them.
+The goal is to bring up the Alluxio cluster up in a clean manner, free of all errors. At this point, often any errors may point to systemic issues - disk full, /tmp full, network issues, **unintended workers in the cluster, or desired workers not reachable, etc.**. If you notice, the file ~/alluxio-<installed-version>/conf/workers contains the list of FQDNs or IP addresses of the desired workers in the Alluxio cluster.
