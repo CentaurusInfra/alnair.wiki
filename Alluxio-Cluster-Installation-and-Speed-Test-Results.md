@@ -185,7 +185,7 @@ Writing: 100.00 %
 Write Speed: 118.88MB/s
 Read Speed: 235799.15MB/S
 ```
-The programmatic approach however does exploit and benefit from kernel buffering.
+The programmatic approach however does exploit and benefit from kernel buffering, *and the numbers do not seem trustworthy, as you can imagine.
 
 
 * Below data is collected from a series of above two experiments - with `dd oflag=direct` and with `network-speed.py`.
