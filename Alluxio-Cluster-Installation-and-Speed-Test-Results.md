@@ -242,6 +242,7 @@ This is a one-time operation. Once the above operation successfully completes, a
 Please verify Alluxio Dashboard to ensure all te data has been persisted, because that can take a long time. However, data is served as soon as above operation has completed without any errors.
 
 (!) If you notice any failed copy operations, please verify that the cluster is indicated to be in a "Healthy" condition on the dashboard, and that no workers are missing and no unintended workers are present in the Workers tab as well as the workers file.
+
 4. Mount the directory in your Kubernetes Job / Pod as a volumeMount, such as shown below:
 
 ```
