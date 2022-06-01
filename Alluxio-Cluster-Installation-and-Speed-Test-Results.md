@@ -204,7 +204,7 @@ The goal is to bring up the Alluxio cluster up in a clean manner, free of all er
 ```
 
 # Other Helpful Bundled Scripts & Their Purpose
-|   |Bundled Alluxio Script &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; |  Purpose  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+|   |Bundled Alluxio Script &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp; |  Purpose  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
 |  --  | --------------------------  |  --
 |    1  |  `alluxio` |  Manage core extensions of the system - try "alluxio", or "alluxio fs"
 |    2  |  `alluxio-common.sh`  |  Internal utility not directlyl used
