@@ -208,30 +208,6 @@ Local Dir | 4m22s | 24s | 1m44s | 3.2s
 Alluxio | 4m20s | 20s | 1m3s | 3.1s
 
 
-
-# Notes
-1. **Access privilege requirements:** The only time root user access is required is for mounting the data (creating /mnt/fuse2/ dirs)
-2. **Node discovery through host name:** If only a certain GPU nodes can be added as Alluxio workers, then that is a "special case" configuration and appropriate Node Affinity needs to be defined on the Job/Pod spec in order for the deployment to select that node.
-
-# Current Live Workers of our Alluxio Cluster
-Node Name	Last Heartbeat	State	Block Count	Workers Capacity	Space Used	Space Usage
-[10.145.41.35](http://10.145.41.35:30000/)	0	In Service	24676	62.51GB	7.93GB	
-88% Free
-12% Used
-[10.145.41.36](http://10.145.41.36:30000/)	0	In Service	24679	62.51GB	7.91GB	
-88% Free
-12% Used
-[10.145.41.37](http://10.145.41.37:30000/)	0	In Service	24922	62.51GB	8.07GB	
-88% Free
-12% Used
-[blue4](http://blue4:30000/)	0	In Service	24680	100.00GB	7.97GB	
-93% Free
-7% Used
-[titan34](http://titan34:30000/)	0	In Service	31129	100.00GB	10.98GB	
-90% Free
-10% Used
-
-
 # Quick Steps to Check and Remedy Our Alluxio Cluster
 
 (This section is being improved and will be awesome by end of this week.)
@@ -347,5 +323,11 @@ spec:
 
 (A tool will be provided to automatically generate this.)
 
-
 Consider reading up on FUSE filesystem!
+
+***
+
+
+# Notes
+1. **Access privilege requirements:** The only time root user access is required is for mounting the data (creating /mnt/fuse2/ dirs)
+2. **Node discovery through host name:** If only a certain GPU nodes can be added as Alluxio workers, then that is a "special case" configuration and appropriate Node Affinity needs to be defined on the Job/Pod spec in order for the deployment to select that node.
