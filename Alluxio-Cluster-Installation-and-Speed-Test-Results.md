@@ -202,13 +202,12 @@ The programmatic approach however does exploit and benefit from kernel buffering
 
 After deploying Alluxio on the above cluster, 
 
-(format below thoughts)
-... Alluxio is mounted using FUSE file system in a folder.
-... Alluxio FUSE folder is then mounted as shared volume as a volumeMount in Kubernetes Pod of our test runs
+* Alluxio is mounted using FUSE file system in a folder.
+* Alluxio FUSE folder is then mounted as shared volume as a volumeMount in Kubernetes Pod of our test runs
 
 ## Test Results
 
-... Each row here represents about a 100 test runs and the numbers are averaged rounded off to two digits.
+* Each row here represents about a 40+ test runs and the numbers are averaged rounded off to two digits.
 
 Jobs | Mask-RCNN | Load time | Cifar10-Classifier | Load time
 -- | -- | -- | -- | --
