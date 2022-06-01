@@ -321,7 +321,7 @@ spec:
 
 (A tool will be provided to automatically generate this.)
 
-Consider reading up on FUSE filesystem!
+Consider reading up on FUSE filesystem from links in Reference section!
 
 ***
 
@@ -329,3 +329,9 @@ Consider reading up on FUSE filesystem!
 # Helpful Notes
 1. **Access privilege requirements:** The only time root user access is required is for mounting the data (creating /mnt/fuse2/ dirs)
 2. **Node discovery through host name:** If only a certain GPU nodes can be added as Alluxio workers, then that is a "special case" configuration and appropriate Node Affinity needs to be defined on the Job/Pod spec in order for the deployment to select that node.
+
+# References
+1. [Wikipedia: FUSE](https://en.wikipedia.org/wiki/Filesystem_in_Userspace)
+1. [FUSE: The Linux Kernel Docs](https://www.kernel.org/doc/html/latest/filesystems/fuse.html)
+1. [Alluxio FUSE-based POSIX API](https://docs.alluxio.io/os/user/stable/en/api/POSIX-API.html)
+1. [Alluxio FUSE Daemon Docker Image](https://hub.docker.com/r/alluxio/alluxio-fuse/)
