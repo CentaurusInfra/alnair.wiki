@@ -75,7 +75,7 @@ We can also configure nvidia docker runtime as default (replace runc) by add the
 **WARNINFS: if use nvidia docker container and [Nvidia device plugin](https://github.com/NVIDIA/k8s-device-plugin#running-gpu-jobs) in the Kubernetes, and users dont set the GPU requirements in their yaml file, all the gpus will be exposed, which may cause resource management conflicts.**
 
 ## 4. Install cuDNN (for running deep learning workloads)
-Install cuDNN on the host, **only if you want to directly run training on the host machine**. Often time, we use containers with pre-built images which come with this library already.
+Install cuDNN on the host, **only if you want to directly run training on the host machine and you are using tensorflow (for pytorch cudnn is built into its binary)**. Often time, we use containers with pre-built images which come with this library already.
 
 The NVIDIA CUDA® Deep Neural Network library (cuDNN) is a GPU-accelerated library of primitives for deep neural networks. cuDNN provides highly tuned implementations for standard routines such as forward and backward convolution, pooling, normalization, and activation layers.
 
