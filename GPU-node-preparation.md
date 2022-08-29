@@ -12,6 +12,10 @@ sudo apt autoremove
 sudo apt-get install nvidia-driver-510 -y
 ```
 
+If you have some broken package, ```purge nvidia-*``` failed, do it mannually, like ```dpkg --force-all -P cuda```
+
+```dpkg --force-all -P [name of package with unmet dependency]```
+
 To verify driver version
 ```ls /usr/src | grep nvidia```
 
