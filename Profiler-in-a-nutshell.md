@@ -71,4 +71,8 @@ Report file moved to "/root/scripts/report2.qdrep"
 Report file moved to "/root/scripts/report2.sqlite"
 ```
 
+Then you can copy the report out from the container to your host machine and then download/scp to your PC
+
+```kubectl cp sharing-pytorch:/root/scripts/report2.qdrep report2.qdrep```
+ 
 More nsys command are from this [Nvidia doc](https://docs.nvidia.com/nsight-systems/UserGuide/index.html)
