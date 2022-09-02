@@ -1,30 +1,42 @@
-* **Target**
+## Alnair Profiler Scope
+### 1. Target
 
-Node, Pod, Job (customized training jobs)
-* **Metrics**
+Node, Pod, Job (customized training jobs) --> Based on keys (PodName+NodeName+StartTime), save raw utils results in the same format(tabular data), and aggregate later according to different needs.
 
-CPU/memory util, GPU/mem/mem_cpy util, disk io, network util 
-* **Library**
+### 2. Metrics
 
-DCGM exporter (GPU metrics), nvml (GPU attributes), cadvisor (cpu metrics)
-* **Action**
+1. CPU/memory util, GPU/mem/mem_cpy util, disk io, network util
+2. CUDA-level metrics
+3. Python-level metrics, e.g., framework, model architecture, ...
 
-Continuous resource utilization monitoring
+### 3. Library
 
-Self-trigger short-term trial jobs with different placement configuration
+1. Nvml (GPU attributes and metrics), linux system files, e.g. procs (cpu/memory/io metrics)
+2. Custom intercept library, spit out metrics to log files
+
+### 4. Action
+
+1. Continuous resource utilization monitoring, and store cluster pods' max utilization data
+2. Self-trigger short-term trial jobs with different placement configuration --> Switch to Alnair Job controller function with enable profiling flag
+3. Job performance bottleneck analysis
 
 
-## with Nvidia Nsight System
+## [Nvidia Nsight Systems](https://developer.nvidia.com/nsight-systems)
 
+### 1. Setup
 In a containerized environment install cuda toolkit, so ```nsys``` command is available.
 ```
 FROM pytorch/pytorch:1.11.0-cuda11.3-cudnn8-devel
 RUN apt-get update && apt-get install -y cuda-toolkit-11-4
 ```
+### 2. Command to profiling
 To Collect a profiling report
 
 **```nsys nvprof python XXX.py```**
 
+More nsys command are from this [Nvidia Nsight-systems User Guide](https://docs.nvidia.com/nsight-systems/UserGuide/index.html)
+
+### 3. Results
 Sample output includes
 ```
 Exported successfully to
@@ -70,9 +82,13 @@ And complete timeline view are saved to the file and can be viewed from nsight s
 Report file moved to "/root/scripts/report2.qdrep"
 Report file moved to "/root/scripts/report2.sqlite"
 ```
-
-Then you can copy the report out from the container to your host machine and then download/scp to your PC
+### 4. Visualization 
+Copy the report out from the container to your host machine and then download/scp to your PC
 
 ```kubectl cp sharing-pytorch:/root/scripts/report2.qdrep report2.qdrep```
- 
-More nsys command are from this [Nvidia doc](https://docs.nvidia.com/nsight-systems/UserGuide/index.html)
+
+Ignore the ```tar: Removing leading `/' from member names``` complains. File can be copied out.
+
+View .qdreq timeline file with [Nsight System](https://developer.nvidia.com/gameworksdownload#?dn=nsight-systems-2022-3)
+
+View .sqlite database file with [DB browser](https://sqlitebrowser.org/dl/)
