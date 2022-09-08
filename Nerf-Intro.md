@@ -1,7 +1,7 @@
 ## Original Paper
 NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis 
 
-neural network inputs: location (x,y,z) + viewing direction (camera location)
+neural network inputs: object location (x,y,z) + viewing direction (camera location)
 
 neural network outputs: color (r,g,b) + density (some object or not)
 
