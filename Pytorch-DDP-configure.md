@@ -73,8 +73,8 @@ python mnist-distributed.py -n 2 -g 8 -nr 1
 ### 3. MPI
 
 Reference
-1. [code](https://github.com/The-AI-Summer/pytorch-ddp), https://theaisummer.com/distributed-training-pytorch/
-2. https://yangkky.github.io/2019/07/08/distributed-pytorch-tutorial.html
+1. [code](https://github.com/yangkky/distributed_tutorial/blob/master/src/mnist-distributed.py), https://yangkky.github.io/2019/07/08/distributed-pytorch-tutorial.html
+2. [code](https://github.com/The-AI-Summer/pytorch-ddp), https://theaisummer.com/distributed-training-pytorch/
 3. https://medium.com/codex/a-comprehensive-tutorial-to-pytorch-distributeddataparallel-1f4b42bb1b51
 4. [backend choice](https://pytorch.org/docs/stable/distributed.html)
 5. https://ai.googleblog.com/2022/05/alpa-automated-model-parallel-deep.html
