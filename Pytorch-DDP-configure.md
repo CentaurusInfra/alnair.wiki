@@ -22,7 +22,7 @@ def train(gpu, args):
             world_size=world_size,
             rank=rank)
 ```
-2. split the dataloader to each process in the group, which can be easily achieved by torch.utils.data.DistributedSampler or any customized sampler;
+2. split the dataloader to each process in the group, which can be achieved by torch.utils.data.DistributedSampler or any customized sampler;
 ```
  train_sampler = torch.utils.data.distributed.DistributedSampler(
     	train_dataset,
