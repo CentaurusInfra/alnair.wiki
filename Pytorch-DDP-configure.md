@@ -61,6 +61,14 @@ def main():
 ```
 python mnist-distributed.py -n 1 -g 8 -nr 0
 ```
+**NOTES**: After a couple of successful run with different gpu counts(>1), the program failed at  ```-g 1```. 
+
+Complains about **some cuda functions before calling NumCudaDevices() that might have already set an error? Error 101: invalid device ordinal (function operator())**
+
+** torch.cuda.is_available() returned false. nvidia-smi shows 7 GPUs instead of 8. **
+
+** Reboot server gpu counts back to 8, and rerun the commands, error did not reproduce. **
+
 ### 2. multiple(two) nodes multiple GPUs
 on each node launch separately 
 ```
@@ -72,11 +80,13 @@ python mnist-distributed.py -n 2 -g 8 -nr 1
 ### 2. NCCL
 ### 3. MPI
 
+
 Reference
 1. [code](https://github.com/yangkky/distributed_tutorial/blob/master/src/mnist-distributed.py), https://yangkky.github.io/2019/07/08/distributed-pytorch-tutorial.html
 2. [code](https://github.com/The-AI-Summer/pytorch-ddp), https://theaisummer.com/distributed-training-pytorch/
 3. https://medium.com/codex/a-comprehensive-tutorial-to-pytorch-distributeddataparallel-1f4b42bb1b51
 4. [backend choice](https://pytorch.org/docs/stable/distributed.html)
-5. https://ai.googleblog.com/2022/05/alpa-automated-model-parallel-deep.html
+5. https://www.youtube.com/watch?v=3XUG7cjte2U
+6. https://ai.googleblog.com/2022/05/alpa-automated-model-parallel-deep.html
 
 
