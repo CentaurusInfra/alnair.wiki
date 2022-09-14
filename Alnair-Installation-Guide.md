@@ -1,6 +1,6 @@
 # Install a vanilla Kubernetes cluster
 1. Prepare two linux nodes (at least one gpu node as worker), install [docker](https://docs.docker.com/engine/install/ubuntu/)
-2. On the master node, install with [Kubeadm](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/) 
+2. On the master node, install with [Kubeadm](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/), and ```kube init`` to start the cluster
 3. On the master node, Install network plugin [flannel](https://github.com/flannel-io/flannel)
 4. On the worker node, disable memory swap on the worker nodes ```swapoff -a```
 5. On the worker node, install ```nvidia-docker2``` and set nvidia docker runtime as default runtime
