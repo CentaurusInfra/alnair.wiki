@@ -1,0 +1,13 @@
+## Data pipeline, workflow
+1. [pachyderm](https://stage.pachyderm.com/)
+
+## MLOps, End2End
+1. [Spell](https://spell.ml/platform), acquired by Reddit
+
+## GPU Cloud, orchestration
+1. [run.ai](https://www.run.ai/)
+2. [coreWave](https://www.coreweave.com/)
+3. [vast.ai](https://vast.ai/)
+
+## Scaling, programming model
+1. [Ray](https://www.glamour.com/gallery/queen-elizabeth-ii-life-in-photos?utm_source=pocket-newtab)
