@@ -3,6 +3,7 @@
 
 ## MLOps, End2End
 1. [Spell](https://spell.ml/platform), acquired by Reddit
+2. [Gradient notebook](https://www.paperspace.com/gradient/notebooks)
 
 ## GPU Cloud, orchestration
 1. [run.ai](https://www.run.ai/)
