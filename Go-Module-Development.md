@@ -11,13 +11,15 @@ cd alnair-profiler
 go mod init alnair-profiler
 ```
 ### 4. Directory structure convention
-create sub-folder pkg for package source code, which can be sorted into multiple packages
+Create sub-folder pkg for package source code, which can be sorted into multiple packages
 
-create sub-folder cmd to usage the package as the main entry
+Import external package, use ```go mod tidy``` automatically download the package and update the go.mod and go.sum file
+
+Create sub-folder cmd to call the package as the main entry, [reference](https://go.dev/doc/tutorial/call-module-code)
 ```
 alnair-profiler/
 ---pkg/
----src/
+---cmd/
 ---go.mod
 ---go.sum
 ```
