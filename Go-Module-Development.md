@@ -61,6 +61,8 @@ func main() {
 ```
 To run the program ```go run cmd/profiler/main.go```
 
+Complete example module go can be found [here](https://github.com/Fizzbb/GoModuleExample)
+
 ### 5. Use VScode as IDE, SSH to a remote server
 Install **Go Nightly** extension to enable rich language support, e.g., auto list methods of structs, check unused library, etc.
 
