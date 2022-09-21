@@ -61,7 +61,10 @@ func main() {
 ```
 To run the program ```go run cmd/profiler/main.go```
 
-### 5. Kubernetes client-go example
+### 5. Use VScode as IDE, SSH to a remote server
+Install **Go Nightly** extension to enable rich language support, e.g., auto list methods of structs, check unused library, etc.
+
+### 6. Kubernetes client-go example
 
 * Connect to the cluster 1: [in-cluster client configuration](https://github.com/kubernetes/client-go/blob/v0.25.1/examples/in-cluster-client-configuration/main.go)
 * Connect to the cluster 2: [out-of-cluster client configuration](https://github.com/kubernetes/client-go/blob/v0.25.1/examples/out-of-cluster-client-configuration/main.go), download the kubeconfig file and provide absolute path to the file.
