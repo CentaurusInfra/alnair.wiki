@@ -1,3 +1,4 @@
+
 ## Overview
 
 **1. master node**: the main gpu responsible for synchronizations, making copies, loading models, writing logs;
@@ -38,20 +39,18 @@ model = nn.parallel.DistributedDataParallel(model, device_ids=[gpu])
 ```
 4. spawn processes in main
 ```
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument('-n', '--nodes', default=1,
-                        type=int, metavar='N')
-    parser.add_argument('-g', '--gpus', default=1, type=int,
-                        help='number of gpus per node')
-    parser.add_argument('-nr', '--nr', default=0, type=int,
-                        help='ranking within the nodes')
-    parser.add_argument('--epochs', default=2, type=int, 
-                        metavar='N',
-                        help='number of total epochs to run')
-    args = parser.parse_args()
+def  main():
+	parser = argparse.ArgumentParser()
+	parser.add_argument('-n', '--nodes', default=1, type=int, metavar='N',
+	help='number of data loading workers (default: 4)')
+	parser.add_argument('-g', '--gpus', default="", type=str, help='gpu number list of workers (starting with the master worker). For example, if you have two machines one with 2 gpus and the other one with 8 gpus, the list should be 2, 8')
+	parser.add_argument('-i', '--id', default=0, type=int, help='id for each worker and this id should match with the gpu number list. For example, if the GPU list is 2, 8, the id of the machine with 2 gpus should be 0')
+	parser.add_argument('--epochs', default=10, type=int, metavar='N', help='number of total epochs to run')
+	args = parser.parse_args()
+	gpu_list = [int(gpu) for gpu in args.gpus.split(',')]
+
     #########################################################
-    args.world_size = args.gpus * args.nodes                #
+    args.world_size = sum(gpu_list)			                #
     os.environ['MASTER_ADDR'] = '10.57.23.164'              #
     os.environ['MASTER_PORT'] = '8888'                      #
     mp.spawn(train, nprocs=args.gpus, args=(args,))         #
@@ -61,7 +60,7 @@ def main():
 ### Launch
 ### 1. single node multiple GPUs
 ```
-python mnist-distributed.py -n 1 -g 8 -nr 0
+python mnist-distributed.py -n 1 -g 8 -i 0
 ```
 **NOTES**: After a couple of successful run with different gpu counts(>1), the program failed at  ```-g 1```. 
 
@@ -72,11 +71,12 @@ Complains about **some cuda functions before calling NumCudaDevices() that might
 ** Reboot server gpu counts back to 8, and rerun the commands, error did not reproduce. **
 
 ### 2. multiple(two) nodes multiple GPUs
-on each node launch separately 
+on each node launch separately
 ```
-python mnist-distributed.py -n 2 -g 8 -nr 0
-python mnist-distributed.py -n 2 -g 8 -nr 1
+python mnist-distributed.py -n 2 -g 8,2 -i 0
+python mnist-distributed.py -n 2 -g 8,2 -i 1
 ```
+In the above code, the first worker (master node) has 8 GPUs and the second worker machine has 2 GPUs.
 
 ## Catch
 ### 1. env MASTER_IP needs to be localhost IP, when use in the single node multiple card mode, so when you test out the script on different nodes, remember to change the IP address. Otherwise the program will keep waiting to join the MASTER IP's process.
