@@ -50,7 +50,7 @@ def  main():
 	gpu_list = [int(gpu) for gpu in args.gpus.split(',')]
 
     #########################################################
-    args.world_size = sum(gpu_list)			                #
+    args.world_size = sum(gpu_list)	                    #
     os.environ['MASTER_ADDR'] = '10.57.23.164'              #
     os.environ['MASTER_PORT'] = '8888'                      #
     mp.spawn(train, nprocs=args.gpus, args=(args,))         #
@@ -76,7 +76,7 @@ on each node launch separately
 python mnist-distributed.py -n 2 -g 8,2 -i 0
 python mnist-distributed.py -n 2 -g 8,2 -i 1
 ```
-In the above code, the first worker (master node) has 8 GPUs and the second worker machine has 2 GPUs.
+In the above launch command, the first worker (master node) has 8 GPUs and the second worker machine has 2 GPUs.
 
 ## Catch
 ### 1. env MASTER_IP needs to be localhost IP, when use in the single node multiple card mode, so when you test out the script on different nodes, remember to change the IP address. Otherwise the program will keep waiting to join the MASTER IP's process.
