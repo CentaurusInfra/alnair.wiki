@@ -7,7 +7,7 @@ NeRF stands for Neural Radiance Fields and it was first introduced by  "NeRF: Re
 NeRF is a view synthesis algorithm. It learns from a set of 2D views of a scene to conduct novel view synthesis (i.e., generating new views).
 
 ### Key Idea:  
-NeRF is an implicit neural representation approach. Specifically, NeRF is inspired by an optics concept called radiance fields/light fields and learns a radiance field function approximator (i.e., a neural network) of a 3D scene. After training, people can query arbitrary view direction of this 3D scene from the neural network and get the corresponding rendering result.
+NeRF is an implicit neural representation approach. Specifically, NeRF is inspired by an optics concept called radiance fields/light fields and NeRF learns a radiance field function approximator (i.e., a neural network) of a 3D scene. After training, people can query an arbitrary view direction of this 3D scene from the neural network and get the corresponding rendering result.
 
 ## Why NeRF
 NeRF has several nice properties.
@@ -15,9 +15,9 @@ NeRF has several nice properties.
 <!---
 - **Novel view synthesis:** NeRF not only saves the existing limited views from training data but is also able to synthesize new views never seen before.
 --->
-- **High-resolution 3D rendering:** Thanks to the concept of radiance fileds, NeRF is able to build continuous representation of the scene which allows for very thin and complex structures, and thus provides better renderings than previously-dominant approach of learning a discretized voxel representations.
+- **High-resolution 3D rendering:** Thanks to the concept of radiance fileds, NeRF is able to build a continuous representation of the scene which allows for very thin and complex structures, and thus provides better renderings than previously-dominant approach of learning a discretized voxel representations.
 
-- **3D scene compression:** Compared with previously-dominant approach of training deep convolutional networks, NeRF use a small neural network, and we can use fully connected neural network with few layers to build a good NeRF model (5-10 MB), which is smaller than traditional 3D mesh model size, or even raw images together. As a result, NeRF can be considered as a promising technique to store 3D data.
+- **3D scene compression:** Compared with previously-dominant approach of training deep convolutional networks, the original NeRF is implemented with a fully connected neural network with few layers  (5-10 MB), which is much smaller than traditional 3D mesh model size, or even raw images. As a result, NeRF can be considered as a promising technique to compress 3D data.
 
 ## NeRF Architecture
 A radiance field function $f_\theta(\mathbf{p}, \mathbf{d})$ is approximated by a neural network which  takes an 5D input $(\mathbf{x}, \mathbf{d})$, where  $\mathbf{x} = (x, y, z)$ is a 3D location of a pixel and $\mathbf{d} = (\theta, \phi)$ is a 2D camera direction. The nenural network predicts a 4D output $(\mathbf{c}, \mathbf{\sigma})$, where  $\mathbf{c}$  is a 3D RGB color vector and  $\mathbf{\sigma}$ is a density scalar (i.e., the probability density that there is an object at this location). The output later can be used to build a 2D image pixel by using the classic volume rendering techniques.
@@ -65,7 +65,7 @@ The limiations of NeRF are summaried below.
 
 - Even the NeRF model size is mall, training is relatively slow. It could take 1-2 days on one V100 and use thousands of image of a scene.
 
-- Rendering is time-consuming and thus it is hard to use NeRF to conduct real-time rendering.
+- Rendering is time-consuming since we need to sample many 3D points during rendering and run NeRF model for every sample point. Therefore, it is hard to use NeRF to conduct real-time rendering.
 
 
 
