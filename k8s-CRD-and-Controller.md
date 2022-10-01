@@ -75,7 +75,7 @@ Reconcile: bring current states to desire states.
 └── README.md
 
 ```
-4. Design the spec and status for the custom resource in api/v1alpha1/alnairpod_types.go. Refer to [PodSpec](https://github.com/kubernetes/api/blob/master/core/v1/types.go#L3068).
+4. Design the spec and status for the custom resource in ```api/v1alpha1/alnairpod_types.go```. In the spec, every key needs to be explicitly defined in a struct. A nested struct is a typical way to describe a complex resource. Refer to [PodSpec](https://github.com/kubernetes/api/blob/master/core/v1/types.go#L3068). **Important: Run "make" to regenerate code after modifying alnairpod_types.go**
 
 4. Fill up the controller logic in controller/alnairpod_controller.go. Refer to [an example](https://kubernetes.io/blog/2021/06/21/writing-a-controller-for-pod-labels/) on Reconcile and SetupWithManager functions. The ```Reconcile``` method is called whenever the AlnairPod is created, updated, or deleted. The ```SetupWithManager``` method is called when the operator starts. It serves to tell the operator framework what types our reconciler needs to watch.
 5.Reconcile template includes get the resource under watch, ignore the delete event, implement the create/update logic. When update status, use subresource r.status.update(), instead of r.update(). Otherwise trigger the infinite loops.
