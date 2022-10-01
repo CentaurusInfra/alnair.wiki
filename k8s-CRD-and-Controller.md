@@ -79,7 +79,8 @@ Reconcile: bring current states to desire states.
 
 4. Fill up the controller logic in controller/alnairpod_controller.go. Refer to [an example](https://kubernetes.io/blog/2021/06/21/writing-a-controller-for-pod-labels/) on Reconcile and SetupWithManager functions. The ```Reconcile``` method is called whenever the AlnairPod is created, updated, or deleted. The ```SetupWithManager``` method is called when the operator starts. It serves to tell the operator framework what types our reconciler needs to watch.
 5.Reconcile template includes get the resource under watch, ignore the delete event, implement the create/update logic. When update status, use subresource r.status.update(), instead of r.update(). Otherwise trigger the infinite loops.
-6.SetupWithManager, set the owner for the underlining pod, you can also filter events, so the reconcile logic won't be triggered by unrelated events. Also the cache can be specified so only certain pods (selected by label) are cached not all.
+
+6.SetupWithManager, set the owner for the underlining pod. You can also filter events with predicate, so the reconcile logic won't be triggered by unrelated events. Also the cache can be specified so only certain pods (selected by label) are cached not all.
 
 ## Reference
 1. [10 things to know before writing controller](https://medium.com/@gallettilance/10-things-you-should-know-before-writing-a-kubernetes-controller-83de8f86d659)
