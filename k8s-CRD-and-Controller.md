@@ -3,12 +3,17 @@
 2. operator SDK
 
 ## Controller Key Ideas
-Reconcile: bring current states to desire states. 
+**Reconcile**: bring current states to desire states. 
+
+**Conflict**: when multiple actors update one resource, based on resource version, if reconcile fails, requeue and update again. 
 
 ## Steps with operator SDK
 0. Install [operator sdk](https://sdk.operatorframework.io/docs/installation/)
 1. ```mkdir alnair-pod && cd alnair-pod```
-2. ```operator-sdk init --domain=centaurusinfra.io --repo=alnair-pod``` repo (module root path) can be a github link e.g., ```--repo=github.com/CentaurusInfra/alnair/alnair-pod```
+2. ```operator-sdk init --domain=centaurusinfra.io --repo=alnair-pod``` 
+
+   repo (module root path) can be a github link e.g., ```--repo=github.com/CentaurusInfra/alnair/alnair-pod```
+
 3. ``` operator-sdk create api --group alnair --version=v1alpha1 --kind=AlnairPod --controller=true --resource=true```. Auto generated files and folders are as below.
 ```
 .
@@ -75,15 +80,28 @@ Reconcile: bring current states to desire states.
 └── README.md
 
 ```
-4. Design the spec and status for the custom resource in ```api/v1alpha1/alnairpod_types.go```. In the spec, every key needs to be explicitly defined in a struct. A nested struct is a typical way to describe a complex resource. Refer to [PodSpec](https://github.com/kubernetes/api/blob/master/core/v1/types.go#L3068). **Important: Run "make" to regenerate code after modifying alnairpod_types.go**
+4. Design the spec and status for the custom resource in ```api/v1alpha1/alnairpod_types.go```. In the spec, every key needs to be explicitly defined in a struct. A nested struct is a typical way to describe a complex resource. Often time, we can reuse structs already defined in k8s coreV1 API. For example,
+   ```
+   type AlnairPodSpec struct {
+       Containers []corev1.Container `json:"containers" patchStrategy:"merge" patchMergeKey:"name" protobuf:"bytes,2,rep,name=containers"`
+       Volumes []corev1.Volume `json:"volumes,omitempty"`
+   }
+   ```
+   
+   Refer to Kubernetes [PodSpec](https://github.com/kubernetes/api/blob/master/core/v1/types.go#L3068).
 
-4. Fill up the controller logic in controller/alnairpod_controller.go. Refer to [an example](https://kubernetes.io/blog/2021/06/21/writing-a-controller-for-pod-labels/) on Reconcile and SetupWithManager functions. The ```Reconcile``` method is called whenever the AlnairPod is created, updated, or deleted. The ```SetupWithManager``` method is called when the operator starts. It serves to tell the operator framework what types our reconciler needs to watch.
-5.Reconcile template includes get the resource under watch, ignore the delete event, implement the create/update logic. When update status, use subresource r.status.update(), instead of r.update(). Otherwise trigger the infinite loops.
+   **Important: Run "make" to regenerate code after modifying alnairpod_types.go** This file ```api/v1alpha1/zz_generated.deepcopy.go``` will regenerated based on the new spec of custom resources.
 
-6.SetupWithManager, set the owner for the underlining pod. You can also filter events with predicate, so the reconcile logic won't be triggered by unrelated events. Also the cache can be specified so only certain pods (selected by label) are cached not all.
+5. Fill up the controller logic in controller/alnairpod_controller.go. Refer to [an example](https://kubernetes.io/blog/2021/06/21/writing-a-controller-for-pod-labels/) on Reconcile and SetupWithManager functions. The ```Reconcile``` method is called whenever the AlnairPod is created, updated, or deleted. The ```SetupWithManager``` method is called when the operator starts. It serves to tell the operator framework what types our reconciler needs to watch.
+
+6. Reconcile template includes get the resource under watch, ignore the delete event, implement the create/update logic. When update status, use subresource r.status.update(), instead of r.update(). Otherwise trigger the infinite loops.
+
+7. SetupWithManager, set the owner for the underlining pod. You can also filter events with predicate, so the reconcile logic won't be triggered by unrelated events. Also the cache can be specified so only certain pods (selected by label) are cached not all.
 
 ## Reference
-1. [10 things to know before writing controller](https://medium.com/@gallettilance/10-things-you-should-know-before-writing-a-kubernetes-controller-83de8f86d659)
-2. [k8s operators best practices](https://cloud.redhat.com/blog/kubernetes-operators-best-practices)
-3. [Kubernetes API convention](https://github.com/kubernetes/community/blob/master/contributors/devel/sig-architecture/api-conventions.md#typical-status-properties)
-4. [Operator Hub.io](https://operatorhub.io/?category=AI%2FMachine+Learning)
+1. [Example: pod label controller](https://kubernetes.io/blog/2021/06/21/writing-a-controller-for-pod-labels/)
+2. [10 things to know before writing controller](https://medium.com/@gallettilance/10-things-you-should-know-before-writing-a-kubernetes-controller-83de8f86d659)
+3. [k8s operators best practices](https://cloud.redhat.com/blog/kubernetes-operators-best-practices)
+4. [Kubernetes API convention](https://github.com/kubernetes/community/blob/master/contributors/devel/sig-architecture/api-conventions.md#typical-status-properties)
+5. [Operator Hub.io](https://operatorhub.io/?category=AI%2FMachine+Learning)
+
