@@ -15,7 +15,7 @@ NeRF has several nice properties.
 <!---
 - **Novel view synthesis:** NeRF not only saves the existing limited views from training data but is also able to synthesize new views never seen before.
 --->
-- **High-resolution 3D rendering:** Thanks to the concept of radiance fileds, NeRF is able to build a continuous representation of the scene which allows for very thin and complex structures, and thus provides better renderings than previously-dominant approach of learning a discretized voxel representations.
+- **High-resolution 3D rendering:** Thanks to the concept of radiance fields, NeRF is able to build a continuous representation of the scene which allows for very thin and complex structures, and thus provides better renderings than previously-dominant approach of learning a discretized voxel representations.
 
 - **3D scene compression:** Compared with previously-dominant approach of training deep convolutional networks, the original NeRF is implemented with a fully connected neural network with few layers  (5-10 MB), which is much smaller than traditional 3D mesh model size, or even raw images. As a result, NeRF can be considered as a promising technique to compress 3D data.
 
@@ -34,7 +34,7 @@ In order to achieve state-of-the-art rendering quality, the authors used the fol
 
 ### Video Explanation
 
-A good YouTube video explanation can be found at https://www.youtube.com/watch?v=CRlN-cYFxTk.
+A good youtube video explanation can be found at https://www.youtube.com/watch?v=CRlN-cYFxTk.
 
 
 
@@ -58,12 +58,12 @@ Simiplifed NeRF (Tiny-NeRF) Implementation: https://github.com/krrish94/nerf-pyt
 
 
 
-## Limitation
+## Limitations
 The limitations of NeRF are summarized below.
 
 - Each NeRF model can only represent a scene. Therefore, you need to train a model for every scene. You can not re-use the model you trained from another scene to a new scene.
 
-- Even the NeRF model size is mall, training a NeRF model is relatively slow. It could take 1-2 days on one V100 and use thousands of image of a scene.
+- Even through the NeRF model size is small, training a NeRF model is relatively slow since people need to generate hundreds of training data for each pixel. It could take 1-2 days on one V100 and use thousands of images of a scene.
 
 - Rendering is time-consuming. NeRF requires hundreds of MLP invocations per pixel to compute the samples needed by volume rendering. Therefore, it is hard to use NeRF to conduct real-time rendering.
 
@@ -76,8 +76,8 @@ The limitations of NeRF are summarized below.
     - Results highlight: can render better images given fewer training views (e.g., 2-5) while training 2-3x faster
 -  Direct Voxel Grid Optimization: Super-fast Convergence for Radiance Fields Reconstruction
     - Key idea: using a dense voxel grid to directly model the 3D geometry (volume density) used in NeRF.
-    - Insight: a scene is dominated by free space (i.e., unoccupied space). Motivated by this fact, we aim to efficiently find the coarse 3D areas of interest before reconstructing the fine detail and view-dependent effect that require more computation resources
-    - Results highlight: reducing training time from 10−20 hours to 15 minutes on our machine with a single NVIDIA RTX 2080 Ti GPU.
+    - Insight: a scene is dominated by free space (i.e., unoccupied space). Motivated by this fact, this paper proposed an efficient method to find the coarse 3D areas of interest before reconstructing the fine detail and view-dependent effect that require more computation resources.
+    - Results highlight: reducing training time from 10−20 hours to 15 minutes on a machine with a single NVIDIA RTX 2080 Ti GPU.
 - Instant Neural Graphics Primitives with a Multiresolution Hash Encoding
     - Key idea: using an efficient and trainable input encoding component 
     - Results highlight: enabling
@@ -89,5 +89,11 @@ and rendering in tens of milliseconds at a resolution of 1920×1080.
 - Neural Sparse Voxel Fields
     - Key idea: A hybrid scene representation that combines neural implicit fields with an explicit sparse voxel structure. Instead of representing
 the entire scene as a single implicit field, NSVF consists of a set of voxel-bounded implicit fields organized in a sparse voxel octree. 
-    - Insight:  preventing sampling of points in empty space without relevant scene content as much as possible. 
-    - Result Highlight:  10 times faster than the first NeRF at inference time while achieving higher quality results.
+
+### Generic Method
+
+## Extensions
+
+- Dynamic Neural Radiance Fields for Monocular 4D Facial Avatar Reconstruction
+
+- https://github.com/yenchenlin/awesome-NeRF
