@@ -20,7 +20,7 @@ NeRF has several nice properties.
 - **3D scene compression:** Compared with previously-dominant approach of training deep convolutional networks, the original NeRF is implemented with a fully connected neural network with few layers  (5-10 MB), which is much smaller than traditional 3D mesh model size, or even raw images. As a result, NeRF can be considered as a promising technique to compress 3D data.
 
 ## NeRF Architecture
-A radiance field function $f_\theta(\mathbf{p}, \mathbf{d})$ is approximated by a neural network which  takes an 5D input $(\mathbf{x}, \mathbf{d})$, where  $\mathbf{x} = (x, y, z)$ is a 3D location of a pixel and $\mathbf{d} = (\theta, \phi)$ is a 2D camera direction. The nenural network predicts a 4D output $(\mathbf{c}, \mathbf{\sigma})$, where  $\mathbf{c}$  is a 3D RGB color vector and  $\mathbf{\sigma}$ is a density scalar (i.e., the probability density that there is an object at this location). The output later can be used to build a 2D image pixel by using the classic volume rendering techniques.
+A radiance field function $f_\theta(\mathbf{p}, \mathbf{d})$ is approximated by a neural network which  takes an 5D input $(\mathbf{x}, \mathbf{d})$, where  $\mathbf{x} = (x, y, z)$ is a 3D location of a pixel and $\mathbf{d} = (\theta, \phi)$ is a 2D camera direction. The neural network predicts a 4D output $(\mathbf{c}, \mathbf{\sigma})$, where  $\mathbf{c}$  is a 3D RGB color vector and  $\mathbf{\sigma}$ is a density scalar (i.e., the probability density that there is an object at this location). The output later can be used to build a 2D image pixel by using the classic volume rendering techniques.
 
 
 
@@ -32,9 +32,9 @@ In order to achieve state-of-the-art rendering quality, the authors used the fol
 
 - Hierarchical volume sampling: increasing rendering efficiency
 
-### Video Explanination
+### Video Explanation
 
-A good youtube video explanination can be found at https://www.youtube.com/watch?v=CRlN-cYFxTk.
+A good YouTube video explanation can be found at https://www.youtube.com/watch?v=CRlN-cYFxTk.
 
 
 
@@ -59,19 +59,35 @@ Simiplifed NeRF (Tiny-NeRF) Implementation: https://github.com/krrish94/nerf-pyt
 
 
 ## Limitation
-The limiations of NeRF are summaried below.
+The limitations of NeRF are summarized below.
 
-- Each NeRF model can only respent a scene. Therefore, you need to train a model for every scene. You can not re-use the model you trained from another scene to a new scene.
+- Each NeRF model can only represent a scene. Therefore, you need to train a model for every scene. You can not re-use the model you trained from another scene to a new scene.
 
-- Even the NeRF model size is mall, training is relatively slow. It could take 1-2 days on one V100 and use thousands of image of a scene.
+- Even the NeRF model size is mall, training a NeRF model is relatively slow. It could take 1-2 days on one V100 and use thousands of image of a scene.
 
-- Rendering is time-consuming since we need to sample many 3D points during rendering and run NeRF model for every sample point. Therefore, it is hard to use NeRF to conduct real-time rendering.
-
-
+- Rendering is time-consuming. NeRF requires hundreds of MLP invocations per pixel to compute the samples needed by volume rendering. Therefore, it is hard to use NeRF to conduct real-time rendering.
 
 
-## Extensions
+## Works in NeRF Acceleration
 
-- Dynamic Neural Radiance Fields for Monocular 4D Facial Avatar Reconstruction
+### Faster Training
+-  Depth-supervised NeRF: Fewer Views and Faster Training for Free
+    - Key idea: additional supervision from depth data recovered from the view pose estimiation algorithm. 
+    - Results highlight: can render better images given fewer training views (e.g., 2-5) while training 2-3x faster
+-  Direct Voxel Grid Optimization: Super-fast Convergence for Radiance Fields Reconstruction
+    - Key idea: using a dense voxel grid to directly model the 3D geometry (volume density) used in NeRF.
+    - Insight: a scene is dominated by free space (i.e., unoccupied space). Motivated by this fact, we aim to efficiently find the coarse 3D areas of interest before reconstructing the fine detail and view-dependent effect that require more computation resources
+    - Results highlight: reducing training time from 10−20 hours to 15 minutes on our machine with a single NVIDIA RTX 2080 Ti GPU.
+- Instant Neural Graphics Primitives with a Multiresolution Hash Encoding
+    - Key idea: using an efficient and trainable input encoding component 
+    - Results highlight: enabling
+training of high-quality neural graphics primitives in a matter of seconds,
+and rendering in tens of milliseconds at a resolution of 1920×1080.
 
-- https://github.com/yenchenlin/awesome-NeRF
+
+### Faster Rendering
+- Neural Sparse Voxel Fields
+    - Key idea: A hybrid scene representation that combines neural implicit fields with an explicit sparse voxel structure. Instead of representing
+the entire scene as a single implicit field, NSVF consists of a set of voxel-bounded implicit fields organized in a sparse voxel octree. 
+    - Insight:  preventing sampling of points in empty space without relevant scene content as much as possible. 
+    - Result Highlight:  10 times faster than the first NeRF at inference time while achieving higher quality results.
