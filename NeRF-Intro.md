@@ -63,7 +63,7 @@ The limitations of NeRF are summarized below.
 
 - Each NeRF model can only represent a scene. Therefore, you need to train a model for every scene. You can not re-use the model you trained from another scene to a new scene.
 
-- Even through the NeRF model size is small, training a NeRF model is relatively slow since people need to generate hundreds of training data for each pixel. It could take 1-2 days on one V100 and use thousands of images of a scene.
+- Even through the NeRF model size is small, training a NeRF model is relatively slow since each training image will lead to millions of training data points (i.e., image width * image height  * number of depth samples). It could take 1-2 days on one V100 and use thousands of images of a scene.
 
 - Rendering is time-consuming. NeRF requires hundreds of MLP invocations per pixel to compute the samples needed by volume rendering. Therefore, it is hard to use NeRF to conduct real-time rendering.
 
