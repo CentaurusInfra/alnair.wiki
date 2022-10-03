@@ -89,8 +89,32 @@ and rendering in tens of milliseconds at a resolution of 1920×1080.
 - Neural Sparse Voxel Fields
     - Key idea: A hybrid scene representation that combines neural implicit fields with an explicit sparse voxel structure. Instead of representing
 the entire scene as a single implicit field, NSVF consists of a set of voxel-bounded implicit fields organized in a sparse voxel octree. 
+    - Insight:  preventing sampling of points in empty space without relevant scene content as much as possible. 
+    - Result Highlight:  10 times faster than the first NeRF at inference time while achieving higher quality results
+- PlenOctrees for Real-time Rendering of Neural Radiance Fields
+    - Key idea: A trained NeRF is converted it into a
+PlenOctree, an efficient data structure that is able to represent non-Lambertian effects in a scene. Specifically, it is an
+octree which stores spherical harmonics (SH) coefficients at
+the leaves, encoding view-dependent radiance.
+    - Insight: Efficient storage and pre-calculation
+    - Result Highlight: rendering 800×800 images at more than 150
+FPS, which is over 3000 times faster than conventional NeRFs
+- DeRF: Decomposed Radiance Fields
+    - Key idea:  The idea is to spatially decompose  a scene and dedicate smaller networks for each decomposed part. The whole scene can be rendered by rendering each part independently (i.e., using multiple smaller NeRF models), and compositing the final image.
+    - Result Highlight:  3x times faster and same or better quality
+- KiloNeRF: Speeding up Neural Radiance Fields with Thousands of Tiny MLPs
+    - Key idea: Utilizing thousands of tiny MLPs instead of one single large MLP.
+   <!---  - Insight: we first train a regular NeRF as teacher model. KiloNeRF is then trained such that its outputs (density and color) match those of the teacher model for any position and view direction. It is a three-stage training method. --->
+    - Result Highlight: three orders of magnitude rendering speed compared to the original NeRF model without incurring high storage costs.
+- FastNeRF: High-Fidelity Neural Rendering at 200FPS
+    - Key idea: caching
 
 ### Generic Method
+- Alpa: Automating Inter- and Intra-Operator Parallelism for Distributed Deep Learning
+    - Key idea: enable processing parallelism
+    - Result Hightlight: Alpa automates model-parallel training of large deep learning  models by generating execution plans that unify data,
+operator, and pipeline parallelism
+
 
 ## Extensions
 
