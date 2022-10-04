@@ -108,8 +108,8 @@ the entire scene as a single implicit field, they used a set of voxel-bounded im
 
 
 
-### Generic Method
-- Alpa: Automating Inter- and Intra-Operator Parallelism for Distributed Deep Learning
+### Parallelization
+ Alpa: Automating Inter- and Intra-Operator Parallelism for Distributed Deep Learning
     - Key idea: enable processing parallelism
     - Result Highlight: Alpa automates model-parallel training of large deep learning  models by generating execution plans that unify data,
 operator, and pipeline parallelism
