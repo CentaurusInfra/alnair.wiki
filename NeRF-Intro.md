@@ -34,7 +34,7 @@ In order to achieve state-of-the-art rendering quality, the authors used the fol
 
 ### Video Explanation
 
-A good youtube video explanation can be found at https://www.youtube.com/watch?v=CRlN-cYFxTk.
+A good YouTube video explanation can be found at https://www.youtube.com/watch?v=CRlN-cYFxTk.
 
 
 
@@ -72,26 +72,28 @@ The limitations of NeRF are summarized below.
 
 ### Faster Training
 -  Depth-supervised NeRF: Fewer Views and Faster Training for Free
-    - Key idea: additional supervision from depth data recovered from the view pose estimiation algorithm. 
-    - Results highlight: can render better images given fewer training views (e.g., 2-5) while training 2-3x faster
+    - Repo: https://github.com/dunbar12138/DSNeRF
+    - Key idea: additional supervision from depth data recovered from the view pose estimation algorithm. 
+    - Results highlight: rendering better images given fewer training views (e.g., 2-5) while training 2-3x faster
 -  Direct Voxel Grid Optimization: Super-fast Convergence for Radiance Fields Reconstruction
+    - Repo: https://github.com/sunset1995/DirectVoxGO
     - Key idea: using a dense voxel grid to directly model the 3D geometry (volume density) used in NeRF.
     - Insight: a scene is dominated by free space (i.e., unoccupied space). Motivated by this fact, this paper proposed an efficient method to find the coarse 3D areas of interest before reconstructing the fine detail and view-dependent effect that require more computation resources.
-    - Results highlight: reducing training time from 10−20 hours to 15 minutes on a machine with a single NVIDIA RTX 2080 Ti GPU.
+    - Results highlight: reducing training time from 10−20 hours to 15 minutes on a machine with a single NVIDIA RTX 2080 Ti GPU
 - Instant Neural Graphics Primitives with a Multiresolution Hash Encoding
+    - Repo: https://nvlabs.github.io/instant-ngp/
     - Key idea: using an efficient and trainable input encoding component 
-    - Results highlight: enabling
-training of high-quality neural graphics primitives in a matter of seconds,
-and rendering in tens of milliseconds at a resolution of 1920×1080.
+    - Results highlight: enabling training of high-quality neural graphics primitives in a matter of seconds, and rendering in tens of milliseconds at a resolution of 1920×1080
 
 
 ### Faster Rendering
 - Neural Sparse Voxel Fields
-    - Key idea: A hybrid scene representation that combines neural implicit fields with an explicit sparse voxel structure. Instead of representing
-the entire scene as a single implicit field, they used a set of voxel-bounded implicit fields organized in a sparse voxel octree. 
+    - Repo: https://lingjie0206.github.io/papers/NSVF/
+    - Key idea: A hybrid scene representation that combines neural implicit fields with an explicit sparse voxel structure. Instead of representing the entire scene as a single implicit field, they used a set of voxel-bounded implicit fields organized in a sparse voxel octree. 
     - Insight:  preventing sampling of points in empty space without relevant scene content as much as possible. 
     - Result Highlight:  10 times faster than the first NeRF at inference time while achieving higher quality results
 - PlenOctrees for Real-time Rendering of Neural Radiance Fields
+    - Repo: https://alexyu.net/plenoctrees/
     - Key idea: pretrain a NeRF and then extract it into a different data structure (i.e., PlenOctree) that can support fast inference.
     - Insight: Efficient storage and pre-calculation
     - Result Highlight: rendering 800×800 images at more than 150 FPS, which is over 3000 times faster than conventional NeRFs
@@ -99,11 +101,17 @@ the entire scene as a single implicit field, they used a set of voxel-bounded im
     - Key idea:  The idea is to spatially decompose  a scene and dedicate smaller networks for each decomposed part. The whole scene can be rendered by rendering each part independently (i.e., using multiple smaller NeRF models), and compositing the final image.
     - Result Highlight:  3x times faster and same or better quality
 - KiloNeRF: Speeding up Neural Radiance Fields with Thousands of Tiny MLPs
+    - Repo: https://github.com/creiser/kilonerf
     - Key idea: Utilizing thousands of tiny MLPs instead of one single large MLP.
    <!---  - Insight: we first train a regular NeRF as teacher model. KiloNeRF is then trained such that its outputs (density and color) match those of the teacher model for any position and view direction. It is a three-stage training method. --->
     - Result Highlight: three orders of magnitude rendering speed compared to the original NeRF model without incurring high storage costs.
 - FastNeRF: High-Fidelity Neural Rendering at 200FPS
+    - Repo: https://microsoft.github.io/FastNeRF/
     - Key idea: caching
+- Variable Bitrate Neural Fields
+    - Key idea: Vector-Quantization
+
+
 
 
 
@@ -116,6 +124,7 @@ the entire scene as a single implicit field, they used a set of voxel-bounded im
 - Efficient Large-Scale Language Model Training on GPU Clusters Using Megatron-LM
 
 - PipeDream: Fast and Efficient Pipeline Parallel DNN Training
+
 
 ## Extensions
 
