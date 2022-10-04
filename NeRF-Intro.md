@@ -88,11 +88,11 @@ and rendering in tens of milliseconds at a resolution of 1920×1080.
 ### Faster Rendering
 - Neural Sparse Voxel Fields
     - Key idea: A hybrid scene representation that combines neural implicit fields with an explicit sparse voxel structure. Instead of representing
-the entire scene as a single implicit field, NSVF consists of a set of voxel-bounded implicit fields organized in a sparse voxel octree. 
+the entire scene as a single implicit field, they used a set of voxel-bounded implicit fields organized in a sparse voxel octree. 
     - Insight:  preventing sampling of points in empty space without relevant scene content as much as possible. 
     - Result Highlight:  10 times faster than the first NeRF at inference time while achieving higher quality results
 - PlenOctrees for Real-time Rendering of Neural Radiance Fields
-    - Key idea: A trained NeRF is converted it into a PlenOctree, an efficient data structure that is able to represent non-Lambertian effects in a scene. Specifically, it is an octree which stores spherical harmonics (SH) coefficients at the leaves, encoding view-dependent radiance.
+    - Key idea: pretrain a NeRF and then extract it into a different data structure (i.e., PlenOctree) that can support fast inference.
     - Insight: Efficient storage and pre-calculation
     - Result Highlight: rendering 800×800 images at more than 150 FPS, which is over 3000 times faster than conventional NeRFs
 - DeRF: Decomposed Radiance Fields
@@ -105,19 +105,19 @@ the entire scene as a single implicit field, NSVF consists of a set of voxel-bou
 - FastNeRF: High-Fidelity Neural Rendering at 200FPS
     - Key idea: caching
 
+
+
+
 ### Generic Method
 - Alpa: Automating Inter- and Intra-Operator Parallelism for Distributed Deep Learning
     - Key idea: enable processing parallelism
     - Result Highlight: Alpa automates model-parallel training of large deep learning  models by generating execution plans that unify data,
 operator, and pipeline parallelism
 
-
-- Efficient Large-Scale Language Model Training on GPU Clusters
-Using Megatron-LM
+- Efficient Large-Scale Language Model Training on GPU Clusters Using Megatron-LM
 
 - PipeDream: Fast and Efficient Pipeline Parallel DNN Training
 
-- ZeRO: Memory Optimization Towards Training A Trillion Parameter Models 
 ## Extensions
 
 - Dynamic Neural Radiance Fields for Monocular 4D Facial Avatar Reconstruction
