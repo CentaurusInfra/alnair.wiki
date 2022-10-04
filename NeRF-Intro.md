@@ -112,6 +112,12 @@ the entire scene as a single implicit field, NSVF consists of a set of voxel-bou
 operator, and pipeline parallelism
 
 
+- Efficient Large-Scale Language Model Training on GPU Clusters
+Using Megatron-LM
+
+- PipeDream: Fast and Efficient Pipeline Parallel DNN Training
+
+- ZeRO: Memory Optimization Towards Training A Trillion Parameter Models 
 ## Extensions
 
 - Dynamic Neural Radiance Fields for Monocular 4D Facial Avatar Reconstruction
