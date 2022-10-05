@@ -67,6 +67,8 @@ The limitations of NeRF are summarized below.
 
 - Rendering is time-consuming. NeRF requires hundreds of MLP invocations per pixel to compute the samples needed by volume rendering. Therefore, it is hard to use NeRF to conduct real-time rendering.
 
+- It only works for static scene.
+
 
 ## Works in NeRF Acceleration
 
