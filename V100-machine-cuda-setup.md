@@ -22,7 +22,7 @@ sudo apt-get install cuda-toolkit-11-6
 3. Add cuda path to your .bashrc, and source .bashrc
 ```
 export CUDA_HOME=/usr/local/cuda-11.6
-PATH="$PATH:${CUDA_HOME}/bin"
+PATH="${CUDA_HOME}/bin:$PATH"
 ```
 4. Verify
 ```
@@ -39,6 +39,6 @@ Build cuda_11.6.r11.6/compiler.31057947_0
 In order to use the CUDA toolkit, each user simply needs to add the following to his/her .profile or .bashrc:
 
 >export CUDA_HOME=/usr/local/cuda<br>
-PATH="$PATH:${CUDA_HOME}/bin"<br>
+PATH="${CUDA_HOME}/bin:$PATH"<br>
 export LD_LIBRARY_PATH="${CUDA_HOME}/lib64"
 
