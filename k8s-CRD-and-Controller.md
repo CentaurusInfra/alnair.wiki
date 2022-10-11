@@ -8,18 +8,20 @@
 **Conflict**: when multiple actors update one resource, based on resource version, if reconcile fails, requeue and update again. 
 
 ## Steps with operator SDK
-1. Install / Upgrade golang to > 1.17.5: ```
+*  Install / Upgrade golang to > 1.17.5:
+```
 Download:
 curl -OL https://go.dev/dl/go1.19.2.linux-amd64.tar.gz  # OR go to parent page, get whatever is latest version
 Install:
-sudo tar -C /usr/local -xvf go1.19.2.linux-amd64.tar.gz```
-1. Install [operator sdk](https://sdk.operatorframework.io/docs/installation/)
-1. ```mkdir alnair-pod && cd alnair-pod```
-1. ```operator-sdk init --domain=centaurusinfra.io --repo=alnair-pod``` 
+sudo tar -C /usr/local -xvf go1.19.2.linux-amd64.tar.gz
+```
+* Install [operator sdk](https://sdk.operatorframework.io/docs/installation/)
+*  ```mkdir alnair-pod && cd alnair-pod```
+* ```operator-sdk init --domain=centaurusinfra.io --repo=alnair-pod``` 
 
    repo (module root path) can be a github link e.g., ```--repo=github.com/CentaurusInfra/alnair/alnair-pod```
 
-1. ``` operator-sdk create api --group alnair --version=v1alpha1 --kind=AlnairPod --controller=true --resource=true```. Auto generated files and folders are as below.
+* ``` operator-sdk create api --group alnair --version=v1alpha1 --kind=AlnairPod --controller=true --resource=true```. Auto generated files and folders are as below.
 ```
 .
 ├── api/
