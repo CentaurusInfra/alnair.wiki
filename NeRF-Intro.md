@@ -36,8 +36,9 @@ In order to achieve state-of-the-art rendering quality, the authors used the fol
 
 A good YouTube video explanation can be found at https://www.youtube.com/watch?v=CRlN-cYFxTk.
 
+### Online Tutorials
 
-
+https://pyimagesearch.com/2021/11/17/computer-graphics-and-deep-learning-with-nerf-using-tensorflow-and-keras-part-2/
 
 
 ## NeRF Implementation
