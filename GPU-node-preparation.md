@@ -76,6 +76,8 @@ We can also configure nvidia docker runtime as default (replace runc) by add the
     }
 }
 ```
+if systemd driver is configured on master, add this value ```"exec-opts": ["native.cgroupdriver=systemd"]```
+
 **WARNINFS: if use nvidia docker container and [Nvidia device plugin](https://github.com/NVIDIA/k8s-device-plugin#running-gpu-jobs) in the Kubernetes, and users dont set the GPU requirements in their yaml file, all the gpus will be exposed, which may cause resource management conflicts.**
 
 ## 4. Install cuDNN (for running deep learning workloads)
