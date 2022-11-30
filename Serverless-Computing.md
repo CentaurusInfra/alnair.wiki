@@ -21,7 +21,12 @@ Serverless vs FaaS
 1. web & API serving
 2. batch processing
 
-## Serverless Platform
+## Serverless Platform on top of Kubernetes
+**Note:Inherit Kubernetes limitations (e.g., 110 pods per node, 5000 nodes per cluster)**
+1. OpenFaaS
+2. Knative
+4. Fission
+5. Nuclio
 
 ## Serverless AI training example
 
@@ -36,3 +41,7 @@ Serverless vs FaaS
 
 ## Reference
 [1]. [Cloud Programming Simplified: A Berkeley View on Serverless Computing](https://www2.eecs.berkeley.edu/Pubs/TechRpts/2019/EECS-2019-3.pdf), 2019 Feb.
+
+[2]. [Performance Evaluation of Open-Source Serverless Platforms for Kubernetes](https://www.mdpi.com/1999-4893/15/7/234/pdf)
+
+[3]. [KubeML github](https://github.com/DiegoStock12/kubeml)
