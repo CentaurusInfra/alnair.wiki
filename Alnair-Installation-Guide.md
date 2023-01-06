@@ -1,7 +1,14 @@
 # Install a vanilla Kubernetes cluster
 ### 1. Prepare two linux nodes (at least one gpu node as worker), install [docker engine](https://docs.docker.com/engine/install/ubuntu/)
 * in the ```/etc/docker/daemon.json``` add ```{"exec-opts": ["native.cgroupdriver=systemd"]}```, Then ```systemctl daemon-reload```, ```systemctl restart docker``` this is because kubelet's default driver is systemd, different from docker's default cgroupfs, kubelet cannot start with this difference 
-### 2. On the master node, install with [kubeadm=1.23.0-00, kubelet, kubectl](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/), and then [create cluster with kubeadm](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/) 
+### 2. On the master node, install 1.23 version with [kubeadm](https://kubernetes.io/docs/hsetup/production-environment/tools/kubeadm/install-kubeadm/), and then [create cluster with kubeadm](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/)
+```
+ apt-mark unhold kubeadm && apt-get install --allow-downgrades kubeadm=1.23.0-00 &&  apt-mark hold kubeadm
+ apt-mark unhold kubelet && apt-get install --allow-downgrades kubelet=1.23.0-00 &&  apt-mark hold kubelet
+ apt-mark unhold kubectl && apt-get install --allow-downgrades kubectl=1.23.0-00 &&  apt-mark hold kubectl
+ kubeadm init --pod-network-cidr=10.244.0.0/16  
+```
+* _in ```kubeadm init``` add network cidr, otherwise later flannel [fails](https://stackoverflow.com/questions/60940447/is-there-a-way-to-assign-pod-network-cidr-in-kubeadm-after-initialization)_
 * _after k8s 1.24, you need to install cri-dockerd. Docker Engine does not implement the [CRI](https://kubernetes.io/docs/concepts/architecture/cri/) which is a requirement for a container runtime to work with Kubernetes. For that reason, an additional service [cri-dockerd](https://github.com/Mirantis/cri-dockerd) has to be installed. cri-dockerd is a project based on the legacy built-in Docker Engine support that was [removed](https://kubernetes.io/dockershim) from the kubelet in version 1.24._
 
 ### 3. On the master node, Install network plugin [flannel](https://github.com/flannel-io/flannel)
