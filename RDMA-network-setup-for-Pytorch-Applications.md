@@ -18,6 +18,7 @@
 ### 5. NCCL and Pytorch software stack, build with XXX version
 
 ### 6. Pytorch distributed training test
+* change docker default runtime to nvidia, and reload daemon and restart docker, if not done yet
 
 ### 7. RDMA packages and speed verification under pytorch application
 * Mellanox tcpudump special container
