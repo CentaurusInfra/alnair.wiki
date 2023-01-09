@@ -7,8 +7,8 @@
 # Procedure and Commands
 ### 1. Install drivers and dependent libraries
 * [Install Mellanox ofed driver](https://enterprise-support.nvidia.com/s/article/howto-install-mlnx-ofed-driver), check version ```ofed_info```
-* ```apt-get install nvidia-driver-510```
-* [add nvidia repo addr and keyring](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html), and install ```apt-get install nvidia-docker2``` 
+* Install Nvidia GPU driver, ```apt-get install nvidia-driver-510```
+* Install Nvidia container runtime, [add nvidia repo addr and keyring](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html), and install ```apt-get install nvidia-docker2``` 
 
 
 ### 2. Device check up
