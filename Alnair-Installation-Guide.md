@@ -6,6 +6,8 @@
  apt-mark unhold kubeadm && apt-get install --allow-downgrades kubeadm=1.23.0-00 &&  apt-mark hold kubeadm
  apt-mark unhold kubelet && apt-get install --allow-downgrades kubelet=1.23.0-00 &&  apt-mark hold kubelet
  apt-mark unhold kubectl && apt-get install --allow-downgrades kubectl=1.23.0-00 &&  apt-mark hold kubectl
+```
+```
  kubeadm init --pod-network-cidr=10.244.0.0/16  
 ```
 * _in ```kubeadm init``` add network cidr, otherwise later flannel [fails](https://stackoverflow.com/questions/60940447/is-there-a-way-to-assign-pod-network-cidr-in-kubeadm-after-initialization)_
