@@ -5,6 +5,10 @@
 1. [Spell](https://spell.ml/platform), acquired by Reddit
 2. [Gradient notebook](https://www.paperspace.com/gradient/notebooks)
 
+## Data/Model management
+1. [Label Box](https://labelbox.com/), a data engine for AI
+2. [Hugging Face](https://huggingface.co/), dataset and model card
+
 ## Data pipeline, workflow
 1. [pachyderm](https://stage.pachyderm.com/)
 
