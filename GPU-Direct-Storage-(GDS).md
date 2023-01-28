@@ -15,7 +15,7 @@ Since CUDA Toolkit 11.4, GDS client package has been available in the toolkit
 ```/usr/local/cuda/gds/tools/gdscheck -p```
 
 
-libcufile.so should exists under ```/usr/local/cuda/targets/x86_64-linux/lib/libcufile.so```
+**libcufile.so** should exists under ```/usr/local/cuda/targets/x86_64-linux/lib/libcufile.so```
 
 ## 6. Usage
 1. Direct use CUDA API (cuFile)
