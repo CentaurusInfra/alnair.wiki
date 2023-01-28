@@ -7,6 +7,7 @@
 ## 3. Installation
 Since CUDA Toolkit 11.4, GDS client package has been available in the toolkit
 
+**Not true, installed cuda-toolkit-11.4, but the gds and tools are not available under cuda directory**
 ## 4. Configuration Steps
 
 
