@@ -11,11 +11,12 @@
 
 ## Data pipeline, workflow
 1. [pachyderm](https://stage.pachyderm.com/)
+2. [Aqueduct](https://www.linkedin.com/company/aqueducthq/)
 
-## GPU Cloud, orchestration
+## GPU Cloud, orchestration, acceleration
 1. [run.ai](https://www.run.ai/)
 2. [coreWave](https://www.coreweave.com/)
 3. [vast.ai](https://vast.ai/)
-
+4. [rapids.ai](https://rapids.ai/start.html)
 ## Scaling, programming model
 1. [Ray](https://www.glamour.com/gallery/queen-elizabeth-ii-life-in-photos?utm_source=pocket-newtab)
