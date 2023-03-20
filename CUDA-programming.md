@@ -12,4 +12,9 @@
 
 * CUDA kernel launches don’t block the calling CPU thread, if need the CPU to wait until the kernel is done before it accesses the results, add cudaDeviceSynchronize()
 
-to be continued
+* ```nvcc -x cu``` option allows us to write CUDA code directly in cpp file, Jupyter supports .cpp syntax hightlighting
+```
+!nvcc -x cu -arch=sm_70 -o monte_carlo_mgpu_cuda_peer exercises/monte_carlo_mgpu_cuda_peer.cpp
+%%time
+!./monte_carlo_mgpu_cuda_peer
+```
